@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script>(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem("nyxo-theme")}catch(e){}if(t==="classic08"||t==="classic13")d.setAttribute("data-theme",t)})()</script>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel - Nyxo</title>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/img/favicon-64.png"><link rel="shortcut icon" href="/favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2f7be0;--accent2:#1a55b0;--accent-hover:#4f93ee;--accent-ink:#fff;--accent-soft:#e3eeff;--bg:#e9f0fb;--side:#fff;--surface:#fff;--surface2:#f1f6fe;--text:#12264a;--muted:#5f7396;--border:#d3e0f3;--line:#c3d3ea;--shadow:0 1px 2px rgba(20,60,130,.06),0 6px 20px rgba(30,80,170,.08);--danger:#1b3a8f;--ok:#12a36b;--warn:#d98a00;--radius:16px;--top:62px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Inter","Source Sans Pro",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}::selection{background:rgba(16,185,218,0.28)}
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:14px;padding:0 22px;color:#fff;background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='62'%3E%3Cpath d='M20 12l2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.6-4.8 2.6 1-5.4-4-3.8 5.4-.7z' fill='%23fff' fill-opacity='.10'/%3E%3Cpath d='M86 36l1.8 3.7 4 .5-3 2.8.8 4-3.6-2-3.6 2 .8-4-3-2.8 4-.5z' fill='%23fff' fill-opacity='.08'/%3E%3C/svg%3E"),
+ linear-gradient(100deg,#3b8cf0 0%,#2368c9 55%,#173f8e 100%);box-shadow:0 2px 0 rgba(10,40,100,.25),0 10px 28px rgba(20,60,140,.25)}
+.top .brand{display:flex;align-items:center;gap:0}
+.top .brand .lm{height:36px;width:36px;display:block;margin-right:3px;filter:drop-shadow(0 2px 0 rgba(8,30,80,.35))}
+.top .brand b{font:400 27px "Lilita One","Arial Black",sans-serif;letter-spacing:.5px;color:#fff;-webkit-text-stroke:4px #0b3a6e;paint-order:stroke fill;text-shadow:0 1.5px 0 rgba(11,58,110,.5);position:relative;top:2px}
+.top .cc{margin-left:10px;padding-left:14px;border-left:1px solid rgba(54,58,66,.6);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#19f0dc}
+.top .sp{flex:1}
+.top #role-b{font-style:normal;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 12px;border-radius:999px;background:rgba(13,39,71,0.16);border:1px solid rgba(28,69,115,0.45);color:#fff}
+.top .site{white-space:nowrap;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:999px;background:#1e2127;color:#19f0dc;box-shadow:0 2px 0 rgba(8,30,80,.25);transition:transform .08s,box-shadow .08s}
+.top .site:hover{transform:translateY(-1px);box-shadow:0 4px 0 rgba(8,30,80,.25)}
+.burger{display:none;border:0;background:rgba(13,39,71,0.16);color:#fff;border-radius:10px;width:38px;height:38px;font-size:20px;cursor:pointer}
+/* ---------- rail ---------- */
+.shell{display:flex;align-items:flex-start}
+.side{position:sticky;top:var(--top);flex:none;width:248px;height:calc(100vh - var(--top));background:var(--side);border-right:1px solid var(--border);padding:10px 14px 24px;display:flex;flex-direction:column;gap:3px;overflow-y:auto}
+.grp{display:flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#19f0dc;padding:18px 8px 6px}
+.grp:after{content:"";flex:1;height:1px;background:var(--border)}
+.side a.tab{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:12px;font-weight:600;font-size:14.5px;color:#19f0dc;cursor:pointer;transition:background .12s,color .12s,transform .1s}
+.side a.tab svg{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side a.tab:hover{background:var(--accent-soft);color:var(--accent2);transform:translateX(2px)}
+.side a.tab.on{background:linear-gradient(135deg,#10b9da,#0e9ebb);color:#fff;box-shadow:0 4px 12px rgba(31,95,192,.35)}
+.side .badge{margin-left:auto;background:#1e2127;color:var(--accent2);border:1.5px solid var(--accent);border-radius:999px;font-size:11.5px;padding:0 8px;font-weight:800;font-style:normal}
+.side a.tab.on .badge{border-color:#363a42}
+main{flex:1;min-width:0;padding:30px 38px 90px;max-width:1500px}
+h2{margin:0 0 6px;font:400 32px "Lilita One","Arial Black",sans-serif;letter-spacing:.4px;color:var(--text);display:flex;align-items:center;gap:12px}
+h2:before{content:"";width:8px;height:30px;border-radius:4px;background:linear-gradient(180deg,#282b32,#0d8fa9)}
+h2+*{margin-top:22px}
+h3{margin:30px 0 12px;font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:1.6px}
+/* ---------- dashboard ---------- */
+.dash2{display:grid;grid-template-columns:1.7fr 1fr;gap:24px;align-items:start}
+.dash2 h3:first-child{margin-top:0}
+.p4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.p4 .stat.big{grid-column:span 4}
+.qlist{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.qlist div{display:flex;justify-content:space-between;align-items:center;padding:15px 20px;border-top:1px solid var(--border)}
+.qlist div:first-child{border-top:0}.qlist div:hover{background:var(--surface2)}.qlist div.warn b{color:var(--warn)}
+.qlist span{color:var(--muted);font-weight:600;font-size:14px}.qlist b{font-size:24px;font-weight:800;color:var(--accent2)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.stat{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px 16px}
+.stat:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#282b32,#0d8fa9)}
+.stat span{display:block;color:var(--muted);font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:1.1px}
+.stat b{display:block;font-size:34px;font-weight:800;color:var(--text);margin-top:6px;letter-spacing:-1px}
+.stat.big{background:linear-gradient(135deg,#10b9da 0%,#0e9ebb 60%,#117a70 100%);border-color:#454a54;color:#fff}.stat.big:before{display:none}
+.stat.big span{color:#19f0dc}.stat.big b{font-size:56px;color:#eef3f5;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.stat.warn b{color:var(--warn)}.stat.bad b{color:var(--danger)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+/* ---------- controls ---------- */
+input,select,textarea{font:14.5px "Inter","Source Sans Pro",sans-serif;border:1.5px solid var(--line);border-radius:12px;padding:0 13px;height:42px;background:#1e2127;outline:0;color:var(--text);max-width:100%;transition:border-color .12s,box-shadow .12s;color-scheme:light}
+textarea{height:80px;padding:10px 12px;width:100%;resize:vertical}
+input::placeholder,textarea::placeholder{color:#19f0dc}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(47,123,224,.16)}
+input[type=file]{color:var(--muted)}
+.btn{border:0;background:linear-gradient(180deg,#282b32,#19f0dc);color:#fff;font:700 14px "Inter","Source Sans Pro",sans-serif;padding:10px 18px;border-radius:12px;cursor:pointer;white-space:nowrap;box-shadow:0 3px 0 #282b32;transition:transform .06s,box-shadow .06s,filter .12s}
+.btn:hover{filter:brightness(1.07)}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #282b32}
+.btn.alt{background:#1e2127;color:var(--accent2);border:1.5px solid var(--line);box-shadow:0 3px 0 var(--line)}.btn.alt:hover{background:var(--accent-soft);filter:none}.btn.alt:active{box-shadow:0 1px 0 var(--line)}
+.btn.red{background:linear-gradient(180deg,#0d98b3,#117a70);color:#fff;box-shadow:0 3px 0 #0b1d4d}.btn.red:active{box-shadow:0 1px 0 #0b1d4d}
+.btn.sm{padding:6px 12px;font-size:13px;border-radius:10px}.btn:disabled{opacity:.45;cursor:default;filter:grayscale(.3)}
+/* ---------- tables ---------- */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;background:linear-gradient(180deg,#153048,#282b32);color:#19f0dc;padding:13px 16px;white-space:nowrap;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:1.2px;border-bottom:1.5px solid var(--border)}
+td{padding:12px 16px;border-top:1px solid #363a42;vertical-align:middle}
+tr:first-child td{border-top:0}tbody tr:nth-child(even) td{background:#142f46}tr:hover td{background:var(--accent-soft)!important}
+td.m{font-family:"JetBrains Mono",Consolas,"Courier New",monospace;font-size:12.5px;color:#19f0dc}
+.act{display:flex;gap:6px;flex-wrap:wrap}
+.pill{display:inline-block;font-size:10.5px;font-weight:800;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.7px;white-space:nowrap}
+.pill.ok,.pill.approved{background:#1c3b2d;color:#4defb1}.pill.bad,.pill.rejected{background:#183752;color:var(--danger)}.pill.adm,.pill.pending{background:#3b321c;color:#ffb93d}
+.note{color:var(--muted);font-size:13.5px;margin:10px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.mod{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px;display:flex;flex-direction:column;gap:7px;transition:transform .12s,box-shadow .12s}
+.mod:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(30,80,170,.16)}
+.mod img{width:100%;aspect-ratio:1;object-fit:contain;background:repeating-conic-gradient(#282b32 0 25%,#153047 0 50%) 0 0/16px 16px;border-radius:12px;cursor:zoom-in}
+.mod b{color:var(--text)}.mod small{color:var(--muted)}
+.mod .row{display:flex;gap:6px;align-items:center}.mod .row input{width:90px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end}
+.form label{display:block;font-size:11.5px;font-weight:800;margin-bottom:6px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}.form input,.form select{width:100%}
+.form .full{grid-column:1/-1}
+.msg{margin-top:12px;font-size:14px;min-height:18px;font-weight:700}.msg.err{color:var(--danger)}.msg.ok{color:var(--ok)}
+dialog{background:#1e2127;border:1px solid var(--border);border-radius:22px;padding:26px;width:min(460px,92vw);box-shadow:0 30px 90px rgba(10,40,100,.35);color:var(--text)}
+dialog::backdrop{background:rgba(10,35,63,0.55);backdrop-filter:blur(5px)}
+dialog h3{margin:0 0 8px;color:var(--text);font:400 24px "Lilita One","Arial Black",sans-serif;text-transform:none;letter-spacing:.3px}dialog label{display:block;font-weight:800;font-size:11.5px;margin:14px 0 5px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}dialog input,dialog select{width:100%}
+dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}dialog p{margin:6px 0;color:var(--muted);font-size:14.5px}
+.tmp{font:700 20px "JetBrains Mono",Consolas,monospace;background:var(--accent-soft);border:2px dashed var(--accent);padding:12px;text-align:center;border-radius:12px;user-select:all;margin-top:12px;color:var(--accent2)}
+/* ---------- placement editor ---------- */
+dialog.pl{width:min(860px,96vw);padding:22px;max-height:94vh;overflow:auto}
+.pl-body{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px}
+.pl-view{flex:0 0 340px;max-width:100%}
+.pl-view canvas{width:100%;aspect-ratio:340/420;background:radial-gradient(circle at 50% 35%,#16334d,#282b32);border-radius:14px;display:block;border:1.5px solid var(--line)}
+.seg{display:flex;gap:4px;background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:3px;margin-top:8px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font:700 12.5px "Inter",sans-serif;padding:7px 4px;border-radius:9px;cursor:pointer}
+.seg button:hover{color:var(--text)}.seg button.on{background:linear-gradient(180deg,#282b32,#19f0dc);color:#fff}
+.pl-ctl{flex:1;min-width:270px;display:flex;flex-direction:column;gap:16px}
+.pl-ctl h4{margin:0 0 8px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted)}
+.pad{display:grid;grid-template-columns:repeat(3,54px);grid-template-rows:repeat(3,54px);gap:6px}
+.ab{border:1.5px solid var(--line);background:#1e2127;color:var(--accent2);border-radius:14px;font:700 20px "Inter",sans-serif;cursor:pointer;user-select:none;touch-action:manipulation;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--line);transition:background .08s,transform .05s}
+.ab:hover{background:var(--accent-soft);border-color:var(--accent)}.ab:active,.ab.hold{background:var(--accent);color:#fff;transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.ab.txt{font-size:13px;padding:0 14px;height:42px}
+.row2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.readout{min-width:86px;text-align:center;font:700 15px "JetBrains Mono",Consolas,monospace;color:var(--accent2);background:var(--surface2);border:1.5px solid var(--line);border-radius:12px;padding:10px 8px}
+.pl-ctl details{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px}.pl-ctl summary{cursor:pointer;color:var(--muted);font-weight:700;font-size:13px}
+.pl-ctl details .xg{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:8px}.pl-ctl details input{height:34px}
+.kbd{font-size:12.5px;color:var(--muted);margin-top:14px}.kbd kbd{background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;font:700 11.5px "JetBrains Mono",monospace;color:var(--text)}
+.fxg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fxc{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;font-size:13px;font-weight:600;cursor:pointer;text-transform:none;letter-spacing:0;color:var(--text);margin:0;background:#1e2127}
+.fxc input{width:auto;height:auto}.fxc.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent2)}
+.hl{display:flex;gap:18px;align-items:center;flex-wrap:wrap}.hl img{width:84px;height:84px;object-fit:contain;border-radius:14px;background:repeating-conic-gradient(#282b32 0 25%,#153047 0 50%) 0 0/14px 14px}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--border)}.sw:first-child{border-top:0;padding-top:0}.sw span{color:var(--muted);font-size:13px;display:block}
+.inv{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:56vh;overflow:auto;margin-top:12px}.inv div{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:8px;font-size:12.5px;text-align:center}.inv img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:8px}
+/* ---------- badge cards (Checkmarks & Badges tab) ---------- */
+.pmd label.pk{display:flex;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:14px;font-weight:600;margin:0;padding:4px 0;color:var(--text,#eef3f5);cursor:pointer}
+.pmd input[type=checkbox]{width:18px;height:18px;margin:0;padding:0;flex:none}
+.pmd .gh{margin:10px 0 2px;font-weight:700;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.bdg{display:flex;align-items:center;gap:14px;margin:0 0 16px}.bdg img{width:64px;height:64px;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(20,60,140,.2))}.bdg b{display:block;font-size:16px}.bdg span{color:var(--muted);font-size:13.5px}
+@media(max-width:900px){
+ .burger{display:block}.top .cc{display:none}.top{padding:0 14px}
+ .shell{display:block}
+ .side{position:fixed;left:0;top:var(--top);bottom:0;height:auto;z-index:25;transform:translateX(-102%);transition:transform .18s;box-shadow:0 20px 60px rgba(10,40,100,.35)}
+ body.nav-open .side{transform:none}
+ main{padding:20px 16px 70px}.dash2{grid-template-columns:1fr!important}.p4{grid-template-columns:repeat(2,1fr)}.p4 .stat.big{grid-column:span 2}
+}
+</style>
+
+<style id="nyxo-theme">
+:root{color-scheme:dark;--accent:#19f0dc;--accent2:#ff3fa6;--accent-hover:#4df7e6;--accent-ink:#06110f;--accent-soft:#14343a;--bg:#0b0c0e;--side:#15171b;--surface:#1e2127;--surface2:#282b32;--text:#eef3f5;--muted:#9aa4ad;--border:#363a42;--line:#363a42;--shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.35);--danger:#ff3fa6;--ok:#c6ff3d;--warn:#ff9a1f}
+.top{background:linear-gradient(100deg,#062c55 0%,#0a4f86 55%,#0e8fb0 100%)!important}
+input,select,textarea{color-scheme:dark}
+</style>
+<style id="classic-theme">
+html[data-theme="classic08"]{color-scheme:light;--accent:#2f6bc2;--accent2:#1a4a94;--accent-hover:#3d7ad4;--accent-ink:#fff;--accent-soft:#dfe5ec;--bg:#fff;--side:#eef1f5;--surface:#fff;--surface2:#eef1f5;--text:#111;--muted:#555;--border:#999;--line:#999;--shadow:none;--danger:#c0392b;--ok:#2e8b2e;--warn:#c77a00}
+html[data-theme="classic13"]{color-scheme:light;--accent:#1f78d1;--accent2:#14589b;--accent-hover:#4b9be6;--accent-ink:#fff;--accent-soft:#e6e6e6;--bg:#e3e3e3;--side:#f2f2f2;--surface:#fff;--surface2:#f2f2f2;--text:#222;--muted:#6a6a6a;--border:#c8c8c8;--line:#c0c0c0;--shadow:0 1px 2px rgba(0,0,0,.12);--danger:#c0392b;--ok:#2e8b2e;--warn:#c77a00}
+html[data-theme="classic08"] .top{background:linear-gradient(#4a82d0,#2a62ad)!important;border-bottom:1px solid #1a4a94}
+html[data-theme="classic13"] .top{background:#232527!important}
+html[data-theme^="classic"] .top,html[data-theme^="classic"] .top *{text-shadow:none}
+html[data-theme^="classic"] input,html[data-theme^="classic"] select,html[data-theme^="classic"] textarea{color-scheme:light}
+html[data-theme^="classic"] *{border-radius:min(var(--cr,3px),3px)}
+html[data-theme^="classic"] body{font-family:Verdana,Arial,sans-serif}
+html[data-theme^="classic"] .top .site{background:#fff;color:#0055aa;box-shadow:none;border-radius:3px;border:1px solid #14407f}
+html[data-theme^="classic"] .grp{color:#555}
+html[data-theme^="classic"] .side a.tab{color:#0055aa;border-radius:2px}
+html[data-theme^="classic"] .side a.tab:hover{background:#dfe5ec}
+html[data-theme^="classic"] .side a.tab.on{background:linear-gradient(#6f9be0,#2f6bc2 55%,#1a4a94);color:#fff;box-shadow:none;border:1px solid #14407f}
+html[data-theme^="classic"] .side .badge{background:#fff;color:#0055aa;border-color:#999;border-radius:3px}
+html[data-theme^="classic"] h2:before{background:#2f6bc2;border-radius:0}
+html[data-theme^="classic"] .stat:before{background:linear-gradient(90deg,#6f9be0,#1a4a94)}
+html[data-theme^="classic"] .stat.big{background:linear-gradient(#6f9be0,#2f6bc2 55%,#1a4a94);border-color:#14407f;color:#fff}
+html[data-theme^="classic"] input,html[data-theme^="classic"] select,html[data-theme^="classic"] textarea{background:#fff;color:#111;border:1px solid #888;border-radius:2px}
+html[data-theme^="classic"] input::placeholder,html[data-theme^="classic"] textarea::placeholder{color:#888}
+html[data-theme^="classic"] .btn{background:linear-gradient(#6f9be0,#2f6bc2 55%,#1a4a94);border:1px solid #14407f;border-radius:3px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45);text-shadow:0 -1px 0 rgba(0,0,0,.35)}
+html[data-theme^="classic"] .btn:active{transform:none;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
+html[data-theme^="classic"] .btn.alt{background:linear-gradient(#fff,#e1e8f2);color:#0055aa;border:1px solid #7f93b3;box-shadow:inset 0 1px 0 #fff;text-shadow:none}
+html[data-theme^="classic"] .btn.red{background:linear-gradient(#e87b7b,#c0392b 55%,#8e2418);border-color:#7a1f14}
+html[data-theme^="classic"] th{background:linear-gradient(#7ea3dd,#3f72c0);color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.3)}
+html[data-theme^="classic"] td{border-top:1px solid #ccc}tr:nth-child(even) td{background:#f3f6fa}
+html[data-theme^="classic"] td.m{color:#555}
+html[data-theme^="classic"] .mod img,html[data-theme^="classic"] .hl img{background:repeating-conic-gradient(#e4e4e4 0 25%,#fff 0 50%) 0 0/14px 14px}
+html[data-theme^="classic"] dialog{background:#fff;border:2px solid #2a62ad;border-radius:3px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+html[data-theme^="classic"] .pl-view canvas{background:radial-gradient(circle at 50% 35%,#fff,#dfe5ec)}
+html[data-theme^="classic"] .seg button.on{background:linear-gradient(#6f9be0,#2f6bc2 55%,#1a4a94)}
+html[data-theme^="classic"] .ab,html[data-theme^="classic"] .fxc{background:#fff;color:#0055aa;box-shadow:none;border-radius:3px}
+html[data-theme^="classic"] .pmd label.pk{color:#111}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="burger" id="burger" aria-label="Menu">&#9776;</button>
+  <a class="brand" href="#"><img class="lm" src="/img/logo-nav.png" alt="N" width="40" height="40"><b>yxo</b></a>
+  <span class="cc">Control Center</span>
+  <span class="sp"></span>
+  <i id="role-b">STAFF</i>
+  <a class="site" href="/">View site &#8599;</a>
+</header>
+<div class="shell">
+<nav class="side" id="tabs">
+  <div class="grp">Overview</div><a class="tab" data-t="dash"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Dashboard</span></a>
+  <div class="grp">People</div><a class="tab" data-t="users"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg><span>Users</span></a><a class="tab" data-t="bans"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span>Bans</span></a><a class="tab" data-t="verified"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.6 2 3.3-.2 1 3.1 2.7 1.9-1 3.1 1 3.1-2.7 1.9-1 3.1-3.3-.2-2.6 2-2.6-2-3.3.2-1-3.1L2.4 15l1-3.1-1-3.1 2.7-1.9 1-3.1 3.3.2z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg><span>Checkmarks &amp; Badges</span></a>
+<a class="tab" data-t="staff"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg><span>Staff &amp; Roles</span></a><a class="tab" data-t="ranks"><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-7-4-7 4z"/></svg><span>Custom Ranks</span></a><a class="tab" data-t="perms"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2.5"/></svg><span>Permissions</span></a><a class="tab" data-t="groups"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3"/><circle cx="5" cy="10" r="2.5"/><circle cx="19" cy="10" r="2.5"/><path d="M6 20c0-3.5 2.5-5.5 6-5.5s6 2 6 5.5z"/></svg><span>Groups</span></a>
+  <div class="grp">Content</div><a class="tab" data-t="mod"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Asset Moderation</span><em class="badge" id="b-pend" hidden>0</em></a><a class="tab" data-t="items"><svg viewBox="0 0 24 24"><path d="M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5L12 12l8.5-4.5M12 12v9"/></svg><span>Items &amp; Accessories</span></a><a class="tab" data-t="fx"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg><span>Effects</span></a><a class="tab" data-t="games"><svg viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r=".9"/><circle cx="18" cy="13.5" r=".9"/></svg><span>Games</span></a><a class="tab" data-t="promo"><svg viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 0 0 6v3h18v-3a2 2 0 0 1 0-6V6H3z"/><path d="M13 6v12" stroke-dasharray="2 2.5"/></svg><span>Promo Codes</span></a>
+  <a class="tab" data-t="ads"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="10" rx="1.5"/><path d="M8 19h8M12 15v4"/></svg><span>Group Ads</span></a>
+  <div class="grp">Economy</div><a class="tab" data-t="give"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8M12 8c-1.5-4-6-4-5-1 .6 1.6 3 1 5 1zm0 0c1.5-4 6-4 5-1-.6 1.6-3 1-5 1z"/></svg><span>Give Robux / Items</span></a>
+  <a class="tab" data-t="econ"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Economy Report</span></a>
+  <div class="grp">System</div><a class="tab" data-t="log"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14.5 3v4.5H19M9 12h7M9 16h7"/></svg><span>Activity Log</span></a>
+  <a class="tab" data-t="backup"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg><span>Backup (Export / Import)</span></a>
+</nav>
+<main id="main"></main>
+</div>
+
+<script src="/avatar.js"></script>
+<script src="/bulk-import.js"></script>
+<script>
+var $=function(id){return document.getElementById(id)};
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function fmt(t){return t?new Date(t).toLocaleString():'-'}
+function ago(t){if(!t)return 'never';var s=(Date.now()-t)/1000;if(s<90)return 'just now';if(s<3600)return Math.round(s/60)+' min ago';if(s<86400)return Math.round(s/3600)+' h ago';return Math.round(s/86400)+' d ago'}
+var VIEW=0;   /* bumps on every tab switch so a slow reply from the old tab can't paint over the new one */
+function api(method,url,body){
+  var o={method:method,credentials:'same-origin',headers:{}},v=VIEW;
+  if(method==='POST'){o.headers['Content-Type']='application/json';o.body=JSON.stringify(body||{})}
+  return fetch(url,o).then(function(r){
+    return r.json().catch(function(){return{}}).then(function(j){
+      j._status=r.status;
+      if(r.status===401||(r.status===403&&j.code==='notstaff')){location.href='/';return new Promise(function(){})}
+      if(method==='GET'&&v!==VIEW)return new Promise(function(){});
+      if(r.status===403&&!j.error)j.error='You are not allowed to do that';
+      return j;
+    });
+  },function(){return{error:'Could not reach the server'}});
+}
+/* who am I / what may I do (filled in at startup) */
+var ME={role:'user',rank:0,perms:[],assignable:[]},ROLES=['user','item_maker','admin','executive','owner'],RL={user:'User',item_maker:'Item Maker',admin:'Admin',executive:'Executive',owner:'Owner'};
+function can(p){if(p==='__owner')return ME.rank>=4;return ME.perms.indexOf(p)>=0}
+function rk(r){return Math.max(0,ROLES.indexOf(r))}
+function rolePill(r){return r&&r!=='user'?'<span class="pill adm">'+esc(RL[r]||r)+'</span>':''}
+/* a button that can't be double-clicked: runs fn, keeps the button disabled until it finishes */
+function once(btn,fn){if(btn.disabled)return;btn.disabled=true;Promise.resolve().then(fn).then(function(){btn.disabled=false},function(){btn.disabled=false})}
+function readFile(f){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){var M={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp'},e=(f.name||'').split('.').pop().toLowerCase();ok(M[e]?r.result.replace(/^data:[^;,]*/,'data:'+M[e]):r.result)};r.onerror=no;r.readAsDataURL(f)})}
+var STATS={},TYPES=[];
+
+/* generic modal: fields = [{id,label,type,value,placeholder,options}] ; resolves with values or null */
+function ask(title,text,fields,okText,danger){
+  return new Promise(function(res){
+    var d=document.createElement('dialog');
+    d.innerHTML='<form method="dialog"><h3>'+esc(title)+'</h3>'+(text?'<p>'+esc(text)+'</p>':'')+(fields||[]).map(function(f){
+      var inp=f.type==='select'?'<select id="q-'+f.id+'">'+f.options.map(function(o){return '<option>'+esc(o)+'</option>'}).join('')+'</select>'
+        :'<input id="q-'+f.id+'" type="'+(f.type||'text')+'" value="'+esc(f.value||'')+'" placeholder="'+esc(f.placeholder||'')+'" '+(f.min!=null?'min="'+f.min+'"':'')+'>';
+      return '<label for="q-'+f.id+'">'+esc(f.label)+'</label>'+inp;
+    }).join('')+'<div class="btns"><button class="btn alt" value="cancel" formnovalidate>Cancel</button><button class="btn'+(danger?' red':'')+'" value="ok">'+esc(okText||'OK')+'</button></div></form>';
+    document.body.appendChild(d);d.showModal();
+    d.addEventListener('close',function(){
+      var out=null;
+      if(d.returnValue==='ok'){out={};(fields||[]).forEach(function(f){out[f.id]=d.querySelector('#q-'+f.id).value})}
+      d.remove();res(out);
+    });
+  });
+}
+function info(title,html){return new Promise(function(res){var d=document.createElement('dialog');d.innerHTML='<form method="dialog"><h3>'+esc(title)+'</h3>'+html+'<div class="btns"><button class="btn" value="ok">Done</button></div></form>';document.body.appendChild(d);d.showModal();d.addEventListener('close',function(){d.remove();res()})})}
+
+/* tiny client-side .zip reader (stored + deflate): returns {name,obj,tex} with the first .obj and the biggest image inside, or throws */
+function zipRead(buf){
+  var dv=new DataView(buf),u8=new Uint8Array(buf),i=u8.length-22;
+  while(i>=0&&dv.getUint32(i,true)!==0x06054b50)i--;
+  if(i<0)throw new Error('not a valid .zip');
+  var n=dv.getUint16(i+10,true),off=dv.getUint32(i+16,true),ents=[],dec=new TextDecoder();
+  for(var k=0;k<n;k++){
+    if(dv.getUint32(off,true)!==0x02014b50)break;
+    var nl=dv.getUint16(off+28,true),el=dv.getUint16(off+30,true),cl=dv.getUint16(off+32,true);
+    ents.push({method:dv.getUint16(off+10,true),csize:dv.getUint32(off+20,true),usize:dv.getUint32(off+24,true),lo:dv.getUint32(off+42,true),name:dec.decode(u8.subarray(off+46,off+46+nl))});
+    off+=46+nl+el+cl;
+  }
+  function get(e){
+    var ln=dv.getUint16(e.lo+26,true),le=dv.getUint16(e.lo+28,true),st=e.lo+30+ln+le,raw=u8.subarray(st,st+e.csize);
+    if(e.method===0)return Promise.resolve(raw);
+    if(e.method!==8||typeof DecompressionStream==='undefined')return Promise.reject(new Error('this browser cannot unpack that .zip'));
+    var ds=new DecompressionStream('deflate-raw'),w=ds.writable.getWriter();w.write(raw);w.close();
+    return new Response(ds.readable).arrayBuffer().then(function(b){return new Uint8Array(b)});
+  }
+  ents=ents.filter(function(e){return !/\/$/.test(e.name)&&!/(^|\/)(__MACOSX|\.)/.test(e.name)});
+  var oe=ents.filter(function(e){return /\.obj$/i.test(e.name)})[0];
+  if(!oe)return Promise.reject(new Error('no .obj inside that .zip'));
+  var ie=ents.filter(function(e){return /\.(png|jpe?g|webp)$/i.test(e.name)}).sort(function(a,b){return b.usize-a.usize})[0];
+  return Promise.all([get(oe),ie?get(ie):null]).then(function(r){
+    var tex=null;
+    if(r[1]){var ext=ie.name.split('.').pop().toLowerCase(),mime={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp'}[ext],bin='',b=r[1];for(var q=0;q<b.length;q+=8192)bin+=String.fromCharCode.apply(null,b.subarray(q,q+8192));tex='data:'+mime+';base64,'+btoa(bin)}
+    return {name:oe.name.split('/').pop(),obj:dec.decode(r[0]),tex:tex};
+  });
+}
+/* asset loader popup: the mesh on the avatar rig (drag to rotate, wheel to zoom, Front / Side / Back / Top) + a Flip V switch.
+   o = {name,type,obj,texture,color,vf}; resolves {vf:0|1} or null (cancelled) */
+function vFlipText(txt){return txt.replace(/^vt\s+(\S+)\s+(\S+)/gm,function(m,u,v){return 'vt '+u+' '+(+(1-parseFloat(v)).toFixed(6))})}
+function meshToObjText(buf){
+  var u8=new Uint8Array(buf),head=String.fromCharCode.apply(null,u8.subarray(0,16)),v=[],vt=[],vn=[],faces=[],dv=new DataView(buf),i;
+  if(/^version 1\.0\d/.test(head)){
+    var lines=new TextDecoder().decode(u8).split(/\r?\n/),sc=/^version 1\.00/.test(head)?0.5:1;
+    var nums=(lines.slice(2).join('').match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi)||[]).map(Number);
+    var nf=Math.min(parseInt(lines[1],10)||0,500000),n=Math.min(Math.floor(nums.length/9),nf*3);
+    for(i=0;i<n;i++){var o=i*9;v.push([nums[o]*sc,nums[o+1]*sc,nums[o+2]*sc]);vn.push([nums[o+3],nums[o+4],nums[o+5]]);vt.push([nums[o+6],1-nums[o+7]])}
+    for(i=0;i+2<n;i+=3)faces.push([i,i+1,i+2]);
+  }else if(/^version [23]\.0\d/.test(head)){
+    var p=u8.indexOf(10)+1,ver=head[8],hs=dv.getUint16(p,true),vs=u8[p+2],nV,nF,lods=null;
+    if(ver==='2'){nV=dv.getUint32(p+4,true);nF=dv.getUint32(p+8,true)}else{lods=dv.getUint16(p+6,true);nV=dv.getUint32(p+8,true);nF=dv.getUint32(p+12,true)}
+    if(nV>600000||nF>600000||vs<32)throw new Error('mesh too large or unsupported layout');
+    p+=hs;var vEnd=p+nV*vs;if(vEnd+nF*12>buf.byteLength)throw new Error('truncated mesh');
+    for(i=0;i<nV;i++){var q=p+i*vs;v.push([dv.getFloat32(q,true),dv.getFloat32(q+4,true),dv.getFloat32(q+8,true)]);vn.push([dv.getFloat32(q+12,true),dv.getFloat32(q+16,true),dv.getFloat32(q+20,true)]);vt.push([dv.getFloat32(q+24,true),1-dv.getFloat32(q+28,true)])}
+    var fc=nF;if(lods&&lods>1){var lo=vEnd+nF*12;if(lo+8<=buf.byteLength)fc=Math.min(nF,dv.getUint32(lo+4,true))}
+    for(i=0;i<fc;i++){var f=vEnd+i*12;faces.push([dv.getUint32(f,true),dv.getUint32(f+4,true),dv.getUint32(f+8,true)])}
+  }else throw new Error('unsupported .mesh version');
+  if(!faces.length)throw new Error('no faces');
+  var out=['# converted from Roblox .mesh'];
+  v.forEach(function(a){out.push('v '+a.join(' '))});vt.forEach(function(a){out.push('vt '+a.join(' '))});vn.forEach(function(a){out.push('vn '+a.join(' '))});
+  faces.forEach(function(f){if(f.every(function(k){return k<v.length}))out.push('f '+f.map(function(k){return (k+1)+'/'+(k+1)+'/'+(k+1)}).join(' '))});
+  return out.join('\n')+'\n';
+}
+/* the server refuses textures over 3 MB: shrink big Roblox textures (keeps the picture, halves the size until it fits) */
+function shrinkTex(du){
+  if(!du||du.length<3.6e6)return Promise.resolve(du||null);
+  return new Promise(function(ok){
+    var im=new Image();im.onerror=function(){ok(du)};
+    im.onload=function(){
+      var w=im.naturalWidth,h=im.naturalHeight,out=du;
+      for(var k=0;k<4&&out.length>=3.6e6;k++){
+        w=Math.max(64,w>>1);h=Math.max(64,h>>1);
+        var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);out=c.toDataURL('image/png');
+      }
+      ok(out);
+    };
+    im.src=du;
+  });
+}
+var UVTEST=null;
+function uvTest(){   /* gradient + big TOP / arrow: reads upright when the UVs are the right way up, upside-down when they are not */
+  if(UVTEST)return UVTEST;
+  var c=document.createElement('canvas');c.width=c.height=256;var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#ffd23f');gr.addColorStop(1,'#3b6fd8');g.fillStyle=gr;g.fillRect(0,0,256,256);
+  g.fillStyle='rgba(255,255,255,.35)';for(var y=0;y<8;y++)for(var x=0;x<8;x++)if((x+y)%2)g.fillRect(x*32,y*32,32,32);
+  g.fillStyle='#111';g.font='bold 74px Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('TOP',128,70);
+  g.beginPath();g.moveTo(128,128);g.lineTo(188,236);g.lineTo(68,236);g.closePath();g.fillStyle='#d62d20';g.fill();
+  UVTEST=c.toDataURL('image/png');return UVTEST;
+}
+var AL_VIEW={'Hat':{d:7.5,ty:4.9},'Hair':{d:7.5,ty:4.9},'Face Accessory':{d:5.5,ty:4.6},'Neck':{d:6.5,ty:3.9},'Shoulder':{d:7.5,ty:3.8},'Front':{d:8,ty:3.2},'Back':{d:8,ty:3.2},'Waist':{d:9,ty:2.4},'Gear':{d:10,ty:2.4}};
+function assetLoader(o){
+  return new Promise(function(res){
+    var d=document.createElement('dialog');d.style.width='min(440px,94vw)';
+    d.innerHTML='<form method="dialog"><h3>Asset loader</h3><p><b>'+esc(o.name||'Mesh')+'</b> loaded and shown on the rig. If the texture looks upside-down, tick <b>Flip V</b>.</p>'+
+      '<div class="pl-view" style="margin:10px 0"><canvas id="al-cv" width="340" height="420" style="width:100%;max-width:340px;display:block;margin:0 auto"></canvas>'+
+      '<div class="seg" id="al-views" style="justify-content:center"><button type="button" data-v="front" class="on">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="back">Back</button><button type="button" data-v="top">Top</button></div>'+
+      '<div class="note" style="margin:8px 2px 0;text-align:center">Drag to rotate, wheel to zoom.</div></div>'+
+      '<div class="note" id="al-tn" style="margin:0 0 6px"></div><input type="file" id="al-tx" accept="image/png,image/jpeg,image/webp" style="height:auto;padding:6px;width:100%;margin-bottom:10px">'+
+      '<label style="display:flex;align-items:center;gap:8px;text-transform:none;font-size:15px;letter-spacing:0;color:var(--text);cursor:pointer"><input type="checkbox" id="al-vf" style="width:auto;height:auto"'+(o.vf?' checked':'')+'> Flip V</label>'+
+      '<div class="btns"><button class="btn alt" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Use this asset</button></div></form>';
+    document.body.appendChild(d);d.showModal();
+    var cv=d.querySelector('#al-cv'),R=null,url=null;
+    if(window.AvatarRenderer&&AvatarRenderer.supported){R=AvatarRenderer.create(cv);if(R){R.interactive();var pv=AL_VIEW[o.type]||{d:9,ty:3.2};R.state.dist=pv.d;R.state.ty=pv.ty;R.state.yaw=0;R.state.pitch=0.04;R.state.spin=false}}
+    if(!R)cv.insertAdjacentHTML('afterend','<div class="note" style="text-align:center">3D preview needs WebGL, which is off in this browser. You can still set Flip V.</div>');
+    function show(){
+      if(!R)return;if(url)URL.revokeObjectURL(url);
+      url=URL.createObjectURL(new Blob([d.querySelector('#al-vf').checked?vFlipText(o.obj):o.obj],{type:'text/plain'}));
+      R.set({colors:{},accessories:[{type:o.type,meshUrl:url,textureUrl:o.texture||uvTest(),offset:{x:0,y:0,z:0},scale:1,rot:0,color:o.color||'#b9bcc2'}]});
+    }
+    function tnote(){d.querySelector('#al-tn').textContent=o.texture?'Texture loaded. Pick another image below to replace it.':'No texture found for this mesh, so a test pattern (TOP + arrow) is shown: it should read upright when Flip V is right. Choose the real texture image here:'}
+    d.querySelector('#al-tx').onchange=function(){var f=this.files[0];if(!f)return;readFile(f).then(function(du){o.texture=du;tnote();show()})};
+    tnote();
+    d.querySelector('#al-vf').onchange=show;show();
+    d.querySelector('#al-views').onclick=function(e){
+      var b=e.target.closest('button');if(!b||!R)return;var v=b.dataset.v;
+      d.querySelectorAll('#al-views button').forEach(function(x){x.classList.toggle('on',x===b)});
+      var st=R.state;st.spin=false;st.yaw={front:0,side:-Math.PI/2,back:Math.PI,top:0}[v];st.pitch=v==='top'?0.9:0.04;R.draw();
+    };
+    d.addEventListener('close',function(){
+      var out=d.returnValue==='ok'?{vf:d.querySelector('#al-vf').checked?1:0,texture:o.texture||null}:null;
+      if(R)R.destroy();if(url)URL.revokeObjectURL(url);d.remove();res(out);
+    });
+  });
+}
+
+/* ---------------- tabs ---------------- */
+var TABS={ranks:ranksTab,perms:permsTab,fx:fxLib,dash:dash,users:users,staff:staff,groups:groupsTab,econ:econTab,mod:mod,ads:adsTab,items:items,promo:promo,give:give,verified:verified,games:games,bans:bans,log:logTab,backup:backupTab};
+var TABPERM={ranks:'role',perms:'__owner',fx:'items_view',dash:'users',users:'users',staff:'role',mod:'mod',ads:'mod',items:'items_view',promo:'promos',give:'give',verified:'verify',games:'games',bans:'ban',log:'logs',groups:'groups',econ:'econ',backup:'__owner'};
+function firstTab(){var o=['dash','users','mod','items','give','promo','verified','games','bans','staff','ranks','groups','econ','log'];for(var i=0;i<o.length;i++)if(can(TABPERM[o[i]]))return o[i];return 'items'}
+function go(){
+  var t=(location.hash||'#'+firstTab()).slice(1);if(!TABS[t]||!can(TABPERM[t]))t=firstTab();
+  VIEW++;
+  document.querySelectorAll('#tabs a.tab').forEach(function(a){a.classList.toggle('on',a.dataset.t===t)});
+  TABS[t]();
+}
+document.querySelectorAll('#tabs a.tab').forEach(function(a){a.onclick=function(){if(location.hash==='#'+a.dataset.t)go();else location.hash='#'+a.dataset.t}});
+function applyRole(){
+  $('role-b').textContent=(RL[ME.role]||'Staff').toUpperCase();
+  document.querySelectorAll('#tabs a.tab').forEach(function(a){a.hidden=!can(TABPERM[a.dataset.t])});
+  document.querySelectorAll('#tabs .grp').forEach(function(g){var n=g.nextElementSibling,any=false;while(n&&!n.classList.contains('grp')&&!n.classList.contains('back')){if(n.classList.contains('tab')&&!n.hidden)any=true;n=n.nextElementSibling}g.hidden=!any});
+}
+window.addEventListener('hashchange',go);
+$('burger').onclick=function(){document.body.classList.toggle('nav-open')};document.querySelectorAll('#tabs a.tab').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('nav-open')})});
+function refreshStats(){return api('GET','/api/admin/stats').then(function(s){if(s.error)return s;STATS=s;TYPES=s.types||TYPES;var b=$('b-pend');b.hidden=!s.pending||!can('mod');b.textContent=s.pending;return s})}
+
+
+/* ---------------- custom ranks (cosmetic titles shown on profiles) ---------------- */
+function ranksTab(){
+  var RK=[];
+  $('main').innerHTML='<h2>Custom Ranks</h2><p style="color:var(--muted);max-width:640px">Ranks are titles with a colour that show next to a username on their profile. They do not give any staff powers; use Staff &amp; Roles for that.</p>'+
+    '<h3>Create a rank</h3><div class="panel"><div class="tools"><input id="rk-n" maxlength="24" placeholder="Rank name" style="width:220px"><input id="rk-c" type="color" value="#7a2fd0" style="width:56px;height:36px;padding:2px"><button class="btn" id="rk-add">Create</button></div><div id="rk-e" style="color:#ff6fc0"></div></div>'+
+    '<h3>All ranks</h3><div class="panel" id="rk-list"></div>'+
+    '<h3>Give ranks to a user</h3><div class="panel"><div class="tools"><input id="rk-q" placeholder="User ID or username" style="width:240px"><button class="btn" id="rk-find">Find</button></div><div id="rk-u"></div></div>';
+  function pill(r){return '<span style="display:inline-block;background:'+esc(r.color)+';color:#fff;border-radius:10px;padding:1px 10px;font-weight:700;font-size:13px">'+esc(r.name)+'</span>'}
+  function draw(){$('rk-list').innerHTML=RK.length?RK.map(function(r){return '<div class="sw"><div>'+pill(r)+'</div><button class="btn sm red" data-d="'+r.id+'">Delete</button></div>'}).join(''):'<span style="color:var(--muted)">No ranks yet.</span>';
+    $('rk-list').querySelectorAll('button[data-d]').forEach(function(b){b.onclick=function(){if(!confirm('Delete this rank? It is removed from everyone who has it.'))return;api('DELETE','/api/admin/ranks/'+b.dataset.d).then(function(r){if(r.error){alert(r.error);return}RK=r.ranks;draw()})}})}
+  api('GET','/api/ranks').then(function(r){RK=r.ranks||[];draw()});
+  $('rk-add').onclick=function(){var e=$('rk-e');e.textContent='';api('POST','/api/admin/ranks',{name:$('rk-n').value,color:$('rk-c').value}).then(function(r){if(r.error){e.textContent=r.error;return}RK=r.ranks||RK.concat([r.rank]);$('rk-n').value='';draw()})};
+  $('rk-find').onclick=function(){
+    var q=$('rk-q').value.trim();if(!q)return;
+    api('GET','/api/admin/users?q='+encodeURIComponent(q)).then(function(r){
+      var u=(r.users||[]).filter(function(x){return String(x.id)===q||x.username.toLowerCase()===q.toLowerCase()})[0]||(r.users||[])[0];
+      if(!u){$('rk-u').innerHTML='<p style="color:#ff6fc0">No user found.</p>';return}
+      $('rk-u').innerHTML='<p><b>'+esc(u.username)+'</b> (ID '+u.id+')</p>'+(RK.length?RK.map(function(k){return '<label style="display:block;margin:4px 0"><input type="checkbox" data-r="'+k.id+'"'+((u.rankIds||[]).indexOf(k.id)>=0?' checked':'')+'> '+pill(k)+'</label>'}).join(''):'<p style="color:var(--muted)">Create a rank first.</p>')+'<button class="btn" id="rk-save" style="margin-top:8px">Save ranks</button> <span id="rk-m"></span>';
+      var sv=$('rk-save');if(sv)sv.onclick=function(){var ids=[].slice.call($('rk-u').querySelectorAll('input[data-r]:checked')).map(function(c){return +c.dataset.r});api('POST','/api/admin/users/'+u.id+'/ranks',{rankIds:ids}).then(function(x){$('rk-m').textContent=x.error||'Saved.'})};
+    });
+  };
+}
+/* ---------------- dashboard ---------------- */
+function dash(){
+  $('main').innerHTML='<h2>Dashboard</h2><div class="dash2"><div><h3>People</h3><div class="p4" id="cards"></div><h3>Site announcement</h3><div class="panel"><div class="tools"><input id="an" maxlength="160" style="flex:1;min-width:240px" placeholder="Shown in the blue bar at the top of the site"><button class="btn" id="an-go">Save</button></div><div class="note">Leave empty to hide the bar.</div></div></div><div><h3>Content</h3><div class="qlist" id="ql"></div></div></div>';
+  refreshStats().then(function(s){
+    $('cards').innerHTML=[
+      ['big','Existing users',s.users],['','Online now (5 min)',s.online],['','New in last 24h',s.newToday],['bad','Banned',s.banned],['','Staff',s.admins]
+    ].map(function(c){return '<div class="stat '+c[0]+'"><span>'+c[1]+'</span><b>'+c[2]+'</b></div>'}).join('');
+    $('ql').innerHTML=[
+      ['warn','Assets awaiting review',s.pending],['','Approved items',s.approved],['','Rejected assets',s.rejected],['','Active promo codes',s.promos]
+    ].map(function(c){return '<div class="'+c[0]+'"><span>'+c[1]+'</span><b>'+c[2]+'</b></div>'}).join('');
+    $('an').value=s.announcement||'';
+  });
+  $('an-go').onclick=function(){api('POST','/api/admin/announcement',{text:$('an').value}).then(function(){$('an-go').textContent='Saved!';setTimeout(function(){$('an-go').textContent='Save'},1200)})};
+  if(can('settings')){
+    $('an-go').closest('.panel').insertAdjacentHTML('afterend','<h3>Site switches</h3><div class="panel" id="swp"></div>');
+    api('GET','/api/admin/settings').then(function(r){
+      if(r.error)return;
+      function row(key,title,sub,on){return '<div class="sw"><div><b>'+title+'</b><span>'+sub+'</span></div><button class="btn sm '+(on?'':'red')+'" data-k="'+key+'" data-on="'+(on?1:0)+'">'+(on?'ON':'OFF')+'</button></div>'}
+      function draw(r){$('swp').innerHTML=row('signupsOpen','New sign-ups','OFF stops new accounts from being created.',r.signupsOpen)+row('marketOpen','Shop + trading','OFF pauses buying items and the resale market (maintenance).',r.marketOpen);
+        $('swp').querySelectorAll('button').forEach(function(b){b.onclick=function(){once(b,function(){var o={};o[b.dataset.k]=b.dataset.on!=='1';return api('POST','/api/admin/settings',o).then(function(x){if(x.error)alert(x.error);else draw(x)})})}})}
+      draw(r);
+    });
+  }
+}
+
+/* ---------------- users ---------------- */
+function users(){
+  $('main').innerHTML='<h2>Users <span id="ucount" style="color:var(--muted);font-size:18px;font-weight:400"></span></h2>'+
+    '<div class="tools"><input id="uq" placeholder="Search username, email, Discord..." style="width:320px"><button class="btn" id="ug">Search</button></div>'+
+    '<div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Discord username</th><th>Discord ID</th><th>Joined</th><th>Last seen</th><th>Status</th><th>Actions</th></tr></thead><tbody id="ub"></tbody></table></div>'+
+    '<div class="note">Passwords are stored only as one-way scrypt hashes, so nobody (including you) can read them. If someone is locked out, use <b>Reset password</b> to give them a temporary one.</div>';
+  function load(){
+    api('GET','/api/admin/users?q='+encodeURIComponent($('uq').value.trim())).then(function(r){
+      var us=r.users||[];$('ucount').textContent='('+r.total+' existing'+(us.length!==r.total?', '+us.length+' shown':'')+')';
+      $('ub').innerHTML=us.length?us.map(function(u){
+        return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b> '+rolePill(u.role)+(u.verified?' <span class="pill ok">&#10003; verified</span>':'')+'</td><td>'+esc(u.email)+'</td><td>'+esc(u.discordUsername)+'</td><td class="m">'+esc(u.discordId)+(u.discordVerified?' <span class="pill ok">&#10003;</span>':'')+'</td><td>'+fmt(u.createdAt)+'</td><td>'+ago(u.lastSeen||u.lastLogin)+'</td>'+
+          '<td>'+(u.banned?'<span class="pill bad">banned</span><div class="note" style="margin:2px 0 0">'+esc(u.banned.reason)+'<br>'+(u.banned.until?'until '+fmt(u.banned.until):'permanent')+'</div>':'<span class="pill ok">active</span>')+'</td>'+
+          '<td><div class="act">'+actBtns(u)+'</div></td></tr>';
+      }).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">No users found.</td></tr>';
+      var byId={};us.forEach(function(u){byId[u.id]=u});
+      $('ub').querySelectorAll('button').forEach(function(b){b.onclick=function(){once(b,function(){return userAction(byId[b.dataset.id],b.dataset.a,b.dataset.r).then(load)})}});
+    });
+  }
+  $('ug').onclick=load;$('uq').onkeydown=function(e){if(e.key==='Enter')load()};load();
+}
+function actBtns(u){
+  var over=ME.rank>rk(u.role),h='';
+  if(over&&can('ban'))h+=u.banned?'<button class="btn sm" data-a="unban" data-id="'+u.id+'">Unban</button>':'<button class="btn sm red" data-a="ban" data-id="'+u.id+'">Ban</button>';
+  if(over&&can('reset'))h+='<button class="btn sm alt" data-a="reset" data-id="'+u.id+'">Reset password</button>';
+  if(over&&can('role')&&ME.assignable.length)h+='<button class="btn sm alt" data-a="role" data-id="'+u.id+'">Change role</button>';
+  if(can('users'))h+='<button class="btn sm alt" data-a="inv" data-id="'+u.id+'">Inventory</button>';
+  if(over&&can('rename'))h+='<button class="btn sm alt" data-a="rename" data-id="'+u.id+'">Rename</button>';
+  if(over&&can('ban'))h+='<button class="btn sm alt" data-a="logout" data-id="'+u.id+'">Log out</button>';
+  return h||'<span style="color:var(--muted);font-size:12px">-</span>';
+}
+function invDialog(u,over){
+  return api('GET','/api/admin/users/'+u.id+'/inventory').then(function(r){
+    if(r.error){alert(r.error);return}
+    return new Promise(function(res){
+      var d=document.createElement('dialog');d.style.width='min(720px,94vw)';
+      function paint(r){
+        d.innerHTML='<form method="dialog"><h3>'+esc(u.username)+'&rsquo;s inventory <span class="pill adm">'+r.items.length+' items</span></h3>'+
+          (r.items.length?'<div class="inv">'+r.items.map(function(i){return '<div><img alt="" src="'+esc(i.imageUrl)+'"><b>'+esc(i.name)+'</b><br><small style="color:var(--muted)">'+esc(i.type)+(i.limited?' &middot; #'+i.copies.join(', #'):'')+(i.worn?' &middot; worn':'')+'</small>'+
+            (can('inventory')&&over?'<br><button type="button" class="btn sm red" data-take="'+i.id+'" style="margin-top:6px">Take</button>':'')+'</div>'}).join('')+'</div>':'<p>Nothing in their inventory.</p>')+
+          '<div class="btns"><button class="btn" value="ok">Done</button></div></form>';
+        d.querySelectorAll('[data-take]').forEach(function(b){b.onclick=function(){
+          if(!confirm('Take this item away from '+u.username+'?'))return;
+          api('POST','/api/admin/users/'+u.id+'/take-item',{itemId:+b.dataset.take}).then(function(x){if(x.error){alert(x.error);return}
+            api('GET','/api/admin/users/'+u.id+'/inventory').then(paint)})}});
+      }
+      document.body.appendChild(d);paint(r);d.showModal();d.addEventListener('close',function(){d.remove();res()});
+    });
+  });
+}
+function userAction(u,a,r){
+  if(a==='inv')return invDialog(u,ME.rank>rk(u.role));
+  if(a==='logout')return ask('Log out '+u.username+'?','Ends all of their sessions. They can log straight back in with their password.',[],'Log out',true).then(function(v){if(!v)return;return api('POST','/api/admin/users/'+u.id+'/logout',{}).then(function(x){if(x.error)alert(x.error)})});
+  if(a==='rename')return ask('Rename '+u.username,'3-20 letters, numbers or underscores. Their profile link (by ID) keeps working.',[{id:'n',label:'New username',value:u.username}],'Rename').then(function(v){if(!v)return;return api('POST','/api/admin/users/'+u.id+'/rename',{username:v.n}).then(function(x){if(x.error)alert(x.error)})});
+  if(a==='ban')return ask('Ban '+u.username,'They will be logged out immediately and cannot log back in.',
+    [{id:'reason',label:'Reason (shown to the user)',placeholder:'e.g. Inappropriate content'},{id:'days',label:can('perm_ban')?'Days (0 = permanent)':'Days (1 to 7)',type:'number',value:can('perm_ban')?'0':'7',min:can('perm_ban')?0:1}],'Ban',true)
+    .then(function(v){if(!v)return;return api('POST','/api/admin/users/'+u.id+'/ban',{reason:v.reason,days:+v.days}).then(function(x){if(x.error)alert(x.error)})});
+  if(a==='unban')return api('POST','/api/admin/users/'+u.id+'/unban',{}).then(function(x){if(x.error)alert(x.error)});
+  if(a==='role')return ask('Change role for '+u.username,'Currently: '+(RL[u.role]||u.role)+'. Item Maker = items only. Admin = users, moderation, items. Executive = also currency, promo codes, roles.',
+    [{id:'role',label:'New role',type:'select',options:ME.assignable.map(function(x){return x.label})}],'Save')
+    .then(function(v){if(!v)return;var nr=ME.assignable.filter(function(x){return x.label===v.role})[0];if(!nr)return;return api('POST','/api/admin/users/'+u.id+'/role',{role:nr.role}).then(function(x){if(x.error)alert(x.error)})});
+  return ask('Reset password for '+u.username,'A random temporary password is created and they are logged out everywhere. Send it to them privately; they should change it in Settings.',[],'Reset password',true)
+    .then(function(v){if(!v)return;return api('POST','/api/admin/users/'+u.id+'/reset-password',{}).then(function(x){
+      if(x.error){alert(x.error);return}
+      return info('Temporary password','<p>Shown once - copy it now:</p><div class="tmp">'+esc(x.tempPassword)+'</div>');
+    })});
+}
+
+/* ---------------- moderation ---------------- */
+function adsTab(){
+  $('main').innerHTML='<h2>Group Ads</h2><div class="tools"><select id="as"><option value="pending">Pending review</option><option value="live">Running now</option><option value="rejected">Rejected</option></select><span class="note" style="margin:0">Bought by group owners. Approving starts the run time; rejecting refunds the owner. Banner = 728x90, skyscraper = 160x600.</span></div><div id="ag" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px"></div>';
+  function load(){
+    api('GET','/api/admin/ads?status='+$('as').value).then(function(r){
+      var l=r.ads||[];
+      $('ag').innerHTML=l.length?l.map(function(a){
+        return '<div class="mod"><a href="'+esc(a.imageUrl)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(a.imageUrl)+'" style="aspect-ratio:auto;max-height:260px"></a><div><b>'+esc(a.group)+'</b> <span class="pill '+esc(a.status)+'">'+esc(a.status)+'</span></div>'+
+          '<small>'+(a.kind==='banner'?'Banner 728x90':'Skyscraper 160x600')+' &middot; '+a.days+' day(s) &middot; R$ '+a.price+' &middot; by '+esc(a.owner)+'</small>'+(a.rejectReason?'<small style="color:var(--danger)">Reason: '+esc(a.rejectReason)+'</small>':'')+
+          '<small>'+a.views+' views &middot; '+a.clicks+' clicks'+(a.runUntil&&a.status==='approved'?' &middot; until '+new Date(a.runUntil).toLocaleString():'')+'</small>'+
+          '<div class="row">'+(a.status==='pending'?'<button class="btn sm" data-a="approve" data-id="'+a.id+'">Approve</button><button class="btn sm red" data-a="reject" data-id="'+a.id+'">Reject</button>':a.status==='approved'?'<button class="btn sm red" data-a="remove" data-id="'+a.id+'">Remove</button>':'')+'</div></div>'}).join(''):'<div class="note">Nothing here.</div>';
+      $('ag').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        var id=b.dataset.id,w=b.dataset.a;
+        if(w==='approve')api('POST','/api/admin/ads/'+id+'/approve',{}).then(done);
+        else ask(w==='reject'?'Reject ad':'Remove ad','',[{id:'reason',label:'Reason (shown to the owner)',placeholder:'e.g. Inappropriate image'}],w==='reject'?'Reject':'Remove',true).then(function(v){if(v)api('POST','/api/admin/ads/'+id+'/'+w,{reason:v.reason}).then(done)});
+      }});
+    });
+  }
+  function done(x){if(x.error)alert(x.error);load()}
+  $('as').onchange=load;load();
+}
+function mod(){
+  $('main').innerHTML='<h2>Asset Moderation</h2><div class="tools"><select id="ms"><option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select><span class="note" style="margin:0">User-submitted shirts, t-shirts and pants. Nothing goes on sale until you approve it.</span></div><div class="grid" id="mg"></div>';
+  function load(){
+    api('GET','/api/admin/items?status='+$('ms').value).then(function(r){
+      var its=(r.items||[]).filter(function(i){return !i.official});
+      $('mg').innerHTML=its.length?its.map(function(i){
+        return '<div class="mod"><a href="'+esc(i.imageUrl)+'" target="_blank" rel="noopener"><img alt="" src="'+esc(i.imageUrl)+'"></a><div><b>'+esc(i.name)+'</b> <span class="pill '+esc(i.status)+'">'+esc(i.status)+'</span></div>'+
+          '<small>'+esc(i.type)+' &middot; by '+esc(i.creator)+' &middot; '+new Date(i.createdAt).toLocaleDateString()+'</small>'+(i.description?'<div style="font-size:14px">'+esc(i.description)+'</div>':'')+
+          (i.rejectReason?'<small style="color:var(--danger)">Reason: '+esc(i.rejectReason)+'</small>':'')+
+          (i.status!=='approved'?'<div class="row"><span style="font-size:13px">Price R$</span><input type="number" min="0" value="'+i.price+'" id="p'+i.id+'"><button class="btn sm" data-a="approve" data-id="'+i.id+'">Approve</button></div>':'')+
+          '<div class="row">'+(i.status!=='rejected'?'<button class="btn sm red" data-a="reject" data-id="'+i.id+'">Reject</button>':'')+'<button class="btn sm alt" data-a="delete" data-id="'+i.id+'">Delete</button></div></div>';
+      }).join(''):'<div class="note">Nothing here.</div>';
+      $('mg').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        var id=b.dataset.id,a=b.dataset.a;
+        if(a==='approve')api('POST','/api/admin/items/'+id+'/approve',{price:$('p'+id).value}).then(done);
+        else if(a==='reject')ask('Reject asset','',[{id:'reason',label:'Reason (shown to the creator)',placeholder:'e.g. Inappropriate image'}],'Reject',true).then(function(v){if(v)api('POST','/api/admin/items/'+id+'/reject',{reason:v.reason}).then(done)});
+        else ask('Delete this asset permanently?','It is also removed from every inventory.',[],'Delete',true).then(function(v){if(v)api('POST','/api/admin/items/'+id+'/delete',{}).then(done)});
+      }});
+    });
+  }
+  function done(x){if(x.error)alert(x.error);refreshStats();load()}
+  $('ms').onchange=load;load();refreshStats();
+}
+
+/* ---------------- arm position (Gear upload form): live preview + Up/Down sliders ---------------- */
+var ARM_R=null,ARM_SRC={fm:null,fx:null,mesh:null,tex:null},ARM_PEND=false,
+ARM_CUBE_TXT='v -.2 -.2 -.2\nv .2 -.2 -.2\nv .2 .2 -.2\nv -.2 .2 -.2\nv -.2 -.2 .2\nv .2 -.2 .2\nv .2 .2 .2\nv -.2 .2 .2\nf 1 2 3 4\nf 5 8 7 6\nf 1 5 6 2\nf 2 6 7 3\nf 3 7 8 4\nf 4 8 5 1\n',ARM_CUBE_URL=null;
+function armCube(){if(!ARM_CUBE_URL)ARM_CUBE_URL=URL.createObjectURL(new Blob([ARM_CUBE_TXT],{type:'text/plain'}));return ARM_CUBE_URL}
+function armRow(id,lab,lo,hi,hint){return '<div style="margin:0 0 8px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:2px"><span style="font-weight:700">'+lab+'</span><span id="'+id+'-v" style="color:var(--muted)">0&deg;</span></div><input id="'+id+'" type="range" min="'+lo+'" max="'+hi+'" step="5" value="0" style="width:100%;padding:0"><div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)">'+hint+'</div></div>'}
+function armBoxHtml(){
+  return '<div class="full" id="arm-box" hidden><label>Arm position (Gear only)</label><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">'+
+    '<div><canvas id="arm-cv" width="240" height="300" style="background:rgba(30,76,124,0.15);border-radius:10px;width:240px;height:300px;max-width:100%"></canvas><div class="note" style="margin:4px 0 0">Drag to rotate. Non-.obj files show a small cube here.</div></div>'+
+    '<div style="flex:1;min-width:250px">'+
+      '<div style="display:flex;gap:6px;margin-bottom:10px"><button type="button" class="btn sm alt" data-arm="0">Arms down</button><button type="button" class="btn sm alt" data-arm="90">Arms forward</button><button type="button" class="btn sm alt" data-arm="180">Arms up</button></div>'+
+      armRow('arm-rf','Right arm: down / up',-180,180,'<span>Back</span><span>Down (0)</span><span>Up (180)</span>')+
+      armRow('arm-ro','Right arm: in / out',-90,90,'<span>In</span><span>Out</span>')+
+      armRow('arm-lf','Left arm: down / up',-180,180,'<span>Back</span><span>Down (0)</span><span>Up (180)</span>')+
+      armRow('arm-lo','Left arm: in / out',-90,90,'<span>In</span><span>Out</span>')+
+      '<label style="text-transform:none;letter-spacing:0;font-weight:600"><input type="checkbox" id="arm-mir" checked style="width:auto;height:auto"> Move both arms together</label>'+
+    '</div></div></div>';
+}
+function armVals(){var g=function(i){return +($(i)&&$(i).value)||0};return{r:{f:g('arm-rf'),o:g('arm-ro')},l:{f:g('arm-lf'),o:g('arm-lo')}}}
+function armReadouts(){['rf','ro','lf','lo'].forEach(function(k){var e=$('arm-'+k),v=$('arm-'+k+'-v');if(e&&v)v.textContent=e.value+'\u00b0'})}
+function armPreview(){
+  var box=$('arm-box');if(!box)return;var gear=$('in-t')&&$('in-t').value==='Gear';box.hidden=!gear;
+  if(!gear||!window.AvatarRenderer||!AvatarRenderer.supported)return;
+  if(ARM_PEND)return;ARM_PEND=true;
+  requestAnimationFrame(function(){
+    ARM_PEND=false;var cv=$('arm-cv');if(!cv||box.hidden)return;
+    if(ARM_R&&ARM_R.canvas!==cv){ARM_R.destroy();ARM_R=null}
+    if(!ARM_R){ARM_R=AvatarRenderer.create(cv);if(!ARM_R)return;ARM_R.interactive();ARM_R.state.dist=11;ARM_R.state.ty=3.4;ARM_R.state.yaw=0.5;ARM_R.state.spin=false}
+    var fm=$('in-a').files[0],fx=$('in-x').files[0];
+    if(fm!==ARM_SRC.fm){if(ARM_SRC.mesh)URL.revokeObjectURL(ARM_SRC.mesh);ARM_SRC.fm=fm;ARM_SRC.mesh=fm&&/\.obj$/i.test(fm.name)?URL.createObjectURL(fm):null}
+    if(fx!==ARM_SRC.fx){if(ARM_SRC.tex)URL.revokeObjectURL(ARM_SRC.tex);ARM_SRC.fx=fx;ARM_SRC.tex=fx?URL.createObjectURL(fx):null}
+    var o=AvatarRenderer.outfit({},[]);
+    o.accessories=[{type:'Gear',meshUrl:ARM_SRC.mesh||armCube(),textureUrl:ARM_SRC.tex,color:$('in-c').value,scale:+$('in-sc').value||1,rot:+$('in-r').value||0,
+      offset:{x:+$('in-ox').value||0,y:+$('in-oy').value||0,z:+$('in-oz').value||0},arm:armVals()}];
+    ARM_R.set(o).then(function(){ARM_R.draw()});
+  });
+}
+function armInit(){
+  if(!$('arm-box'))return;
+  ['in-t','in-a','in-x','in-c','in-sc','in-r','in-ox','in-oy','in-oz'].forEach(function(id){var e=$(id);if(e){e.addEventListener('input',armPreview);e.addEventListener('change',armPreview)}});
+  ['rf','ro','lf','lo'].forEach(function(k){$('arm-'+k).addEventListener('input',function(){
+    if($('arm-mir').checked){var m={rf:'lf',lf:'rf',ro:'lo',lo:'ro'}[k];$('arm-'+m).value=this.value}
+    armReadouts();armPreview()})});
+  document.querySelectorAll('#arm-box [data-arm]').forEach(function(b){b.onclick=function(){$('arm-rf').value=$('arm-lf').value=b.dataset.arm;armReadouts();armPreview()}});
+  armReadouts();armPreview();
+}
+function armReset(){['rf','ro','lf','lo'].forEach(function(k){if($('arm-'+k))$('arm-'+k).value=0});armReadouts();armPreview()}
+
+/* ---------------- items ---------------- */
+function items(){
+  refreshStats().then(function(){
+    $('main').innerHTML='<h2>Items &amp; Accessories</h2>'+
+      (can('items_make')?'<div class="panel" style="margin-bottom:18px"><h3 style="margin-top:0">Quick add</h3><div class="hl"><img alt="" id="hl-pv"><div style="flex:1;min-width:240px"><b style="font-size:17px">Headless Horseman</b><div class="note" style="margin:4px 0 10px">One press puts it in the catalog: wearing it removes the wearer&rsquo;s head. Its catalog picture is a headless avatar, rendered automatically. Change the price afterwards with <b>Set price</b>.</div><button class="btn" id="hl-go">Add Headless Horseman</button><div class="msg" id="hl-m"></div></div></div><div class="hl" style="margin-top:18px"><img alt="" id="bl-pv"><div style="flex:1;min-width:240px"><b style="font-size:17px">Bone Leg</b><div class="note" style="margin:4px 0 10px">An original skeleton right leg. Wearing it replaces the wearer&rsquo;s right leg (the type is <b>Right Leg</b>, so any mesh you upload with that type works the same way). Rendered picture is automatic. Change the price afterwards with <b>Set price</b>.</div><button class="btn" id="bl-go">Add Bone Leg</button><div class="msg" id="bl-m"></div></div></div></div>':'')+
+      (can('items_make')?'<div class="panel" style="margin-bottom:18px"><h3 style="margin-top:0">Import from Roblox</h3><div class="note" style="margin:0 0 10px">Paste catalog links or item IDs (one per line, as many as you like). Press <b>Fetch list</b>: Nyxo downloads the name, description, Roblox picture and 3D files for every one, then shows a review table where you can fix the name / type and choose <b>V flip</b> Off or On for each item (the small 3D preview updates live) before <b>Publish selected</b> adds them. Shirts, pants, t-shirts, hats, hair, face / neck / shoulder / front / back / waist accessories and gear work. Accessories still need placing with the Placement button.</div><div class="form"><div class="full"><textarea id="rb-i" rows="3" placeholder="https://www.roblox.com/catalog/1234567/Some-Item&#10;7654321" style="width:100%"></textarea></div><div><label>Price (R$)</label><input id="rb-p" type="number" min="0" value="0"></div><div><label><input type="checkbox" id="rb-s"> Put on sale right away</label></div><div><label>V flip default</label><select id="rb-vf"><option value="1" selected>On (recommended: Roblox stores V upside-down)</option><option value="0">Off (Roblox UVs as they are)</option></select></div><div class="full"><button class="btn" id="rb-go">Fetch list</button> <button class="btn alt" id="rb-re">Reopen review</button><div class="msg" id="rb-m" style="white-space:pre-line"></div></div></div><dialog id="rb-rev" class="pl"></dialog></div>':'')+
+      '<div id="bulk-host"></div>'+
+      '<div class="panel"><h3 style="margin-top:0">Upload a new item</h3><div class="form">'+
+      '<div><label>Name</label><input id="in-n" maxlength="50"></div>'+
+      '<div><label>Type</label><select id="in-t">'+TYPES.map(function(t){return '<option>'+esc(t)+'</option>'}).join('')+'</select></div>'+
+      '<div><label>Price (R$)</label><input id="in-p" type="number" min="0" value="0"></div>'+
+      '<div><label>Thumbnail image (PNG/JPG/GIF/WEBP, max 3 MB)</label><input id="in-f" type="file" accept="image/png,image/jpeg,image/gif,image/webp" style="height:auto;padding:6px"></div>'+
+      '<div><label>Asset file (optional: .obj, .zip containing an .obj, and Roblox .mesh v1-v3 draw on the avatar; .png becomes the texture; .mtl/.rbxm/.rbxmx are stored only)</label><input id="in-a" type="file" accept=".obj,.mtl,.mesh,.rbxm,.rbxmx,.png,.zip" style="height:auto;padding:6px"></div>'+
+      '<div><label>Texture for the mesh (optional PNG/JPG)</label><input id="in-x" type="file" accept="image/png,image/jpeg,image/webp" style="height:auto;padding:6px"></div>'+
+      '<div><label>Mesh colour if no texture</label><input id="in-c" type="color" value="#b9bcc2" style="padding:2px;height:36px"></div>'+
+      '<div><label>Scale (1 = mesh original size)</label><input id="in-sc" type="number" step="0.01" min="0" value="1"></div>'+
+      '<div><label>Rotation (deg)</label><input id="in-r" type="number" step="1" value="0"></div>'+
+      '<div><label>Offset X / Y / Z</label><div style="display:flex;gap:6px"><input id="in-ox" type="number" step="0.05" value="0"><input id="in-oy" type="number" step="0.05" value="0"><input id="in-oz" type="number" step="0.05" value="0"></div></div>'+
+      armBoxHtml()+
+      '<div><label>Limited</label><select id="in-l"><option value="">Normal item</option><option value="L">Limited (resale only, Nyxo does not sell it)</option><option value="U">Limited U (numbered copies, Nyxo sells a set stock)</option></select></div>'+
+      '<div><label>Limited U stock (copies)</label><input id="in-k" type="number" min="1" value="100"></div>'+
+      '<div><label><input type="checkbox" id="in-s" checked style="width:auto;height:auto"> On sale immediately</label></div>'+
+      '<div class="full"><label>Description</label><textarea id="in-d" maxlength="300"></textarea></div>'+
+      '<div class="full"><button class="btn" id="in-go">Upload item</button><div class="msg" id="in-m"></div></div></div></div>'+
+      '<h3>Official items</h3><div class="tools" id="bulk" hidden><span class="note" style="margin:0"><b id="bk-n">0</b> selected:</span><button class="btn sm alt" data-b="onsale">Put on sale</button><button class="btn sm alt" data-b="offsale">Take off sale</button><button class="btn sm alt" data-b="percent">Change price by %</button></div><div class="tw"><table><thead><tr><th><input type="checkbox" id="ib-all" style="width:auto;height:auto" aria-label="Select all"></th><th></th><th>Name</th><th>Type</th><th>Price</th><th>Sales</th><th>Status</th><th>File</th><th>Actions</th></tr></thead><tbody id="ib"></tbody></table></div>';
+    /* ---- Import from Roblox: fetch the whole list, review (name / type / V flip + live 3D preview), then publish ---- */
+    var RB=[];
+    function rbObjText(it){return it&&it.assetFile&&/\.obj$/i.test(it.assetFile.name||'')?atob(it.assetFile.data.slice(it.assetFile.data.indexOf(',')+1)):null}
+    function rbFlip(txt){return txt.replace(/^vt\s+(\S+)\s+(\S+)/gm,function(m,u,v){return 'vt '+u+' '+(+(1-parseFloat(v)).toFixed(6))})}
+    function rbText(r){return r.obj?(r.vf?rbFlip(r.obj):r.obj):r.prev}
+    function rbMeshPrev(it){   /* fallback rows carry a raw .mesh: convert it in the browser just for the 3D preview (publishing still sends the original) */
+      try{if(!it||!it.assetFile||!/\.mesh$/i.test(it.assetFile.name||''))return null;
+        var bin=atob(it.assetFile.data.slice(it.assetFile.data.indexOf(',')+1)),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+        return meshToObjText(u.buffer)}catch(e){return null}
+    }
+    function rbPreview(i){
+      var r=RB[i];if(!r||!(r.obj||r.prev)||!window.AvatarRenderer)return;
+      var url=URL.createObjectURL(new Blob([rbText(r)],{type:'text/plain'}));
+      var item={type:r.type,render:{meshUrl:url,textureUrl:r.it.texture||uvTest(),offset:{x:0,y:0,z:0},scale:1,rot:0,color:r.it.color||'#b9bcc2'}};
+      var tok=r.pvTok=(r.pvTok||0)+1;   /* if the option is flipped again before this finishes, drop the old picture */
+      AvatarRenderer.thumb(AvatarRenderer.outfit({},[item],{itemOnly:true}),{w:192,h:192,yaw:0.4}).then(function(u){var im=$('rb-pv'+i);if(im&&u&&r.pvTok===tok)im.src=u;URL.revokeObjectURL(url)},function(){URL.revokeObjectURL(url)});
+    }
+    function rbRender(){
+      if(!RB.length){if($('rb-rev').open)$('rb-rev').close();$('rb-rev').innerHTML='';return}
+      var h='<h3 style="margin:0 0 8px">Asset loader: review ('+RB.length+')</h3><div class="note" style="margin:0 0 8px">Untick anything you do not want. If a texture looks upside-down in the 3D preview, switch that item&rsquo;s <b>V flip</b>. Set all: <select id="rb-allvf"><option value="">-</option><option value="0">V flip Off</option><option value="1">V flip On</option></select></div>'+
+        '<div class="tw"><table><thead><tr><th></th><th>Roblox picture</th><th>3D preview</th><th>Name</th><th>Type</th><th>Flip V</th><th>Notes</th></tr></thead><tbody>';
+      RB.forEach(function(r,i){
+        h+='<tr><td><input type="checkbox" data-rb="keep" data-i="'+i+'"'+(r.keep?' checked':'')+' style="width:auto;height:auto"></td>'+
+          '<td><img alt="" width="64" height="64" style="object-fit:contain" src="'+esc(r.it.image||'')+'"></td>'+
+          '<td style="text-align:center">'+((r.obj||r.prev)?'<img alt="" id="rb-pv'+i+'" data-rb="view" data-i="'+i+'" title="Click to open the 3D model" width="96" height="96" style="object-fit:contain;cursor:pointer;border-radius:8px;background:rgba(30,76,124,0.15)"><div><a href="#" data-rb="view" data-i="'+i+'" style="font-size:12px;font-weight:700">View in 3D</a></div>':'<span class="note">No 3D model found</span>')+'</td>'+
+          '<td><input data-rb="name" data-i="'+i+'" maxlength="50" value="'+esc(r.name)+'"></td>'+
+          '<td><select data-rb="type" data-i="'+i+'">'+TYPES.map(function(t){return '<option'+(t===r.type?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</select></td>'+
+          '<td>'+(r.obj?'<select data-rb="vf" data-i="'+i+'"><option value="0"'+(r.vf?'':' selected')+'>Off</option><option value="1"'+(r.vf?' selected':'')+'>On</option></select>':'<span class="note">n/a</span>')+'</td>'+
+          '<td class="note">'+esc((r.it.notes||[]).join(' '))+'</td></tr>';
+      });
+      h+='</tbody></table></div><div style="margin-top:10px"><button class="btn" id="rb-pub">Publish selected</button> <button class="btn alt" id="rb-clr">Clear list</button> <button class="btn alt" id="rb-x">Close</button></div><div class="msg" id="rb-pm" style="white-space:pre-line"></div>';
+      $('rb-rev').innerHTML=h;if(!$('rb-rev').open)$('rb-rev').showModal();
+      $('rb-x').onclick=function(){$('rb-rev').close()};
+      RB.forEach(function(r,i){rbPreview(i)});
+      $('rb-rev').onchange=$('rb-rev').oninput=function(e){
+        var t=e.target,k=t.getAttribute&&t.getAttribute('data-rb'),i=+t.getAttribute('data-i');
+        if(t.id==='rb-allvf'){if(t.value==='')return;RB.forEach(function(r,j){if(r.obj){r.vf=+t.value;var sel=$('rb-rev').querySelector('select[data-rb=vf][data-i="'+j+'"]');if(sel)sel.value=t.value;rbPreview(j)}});return}
+        if(!k||!RB[i])return;
+        if(k==='keep')RB[i].keep=t.checked;else if(k==='name')RB[i].name=t.value;else if(k==='type'){RB[i].type=t.value;rbPreview(i)}else if(k==='vf'){RB[i].vf=+t.value;rbPreview(i)}
+      };
+      $('rb-rev').onclick=function(e){
+        var t=e.target;if(!t.getAttribute||t.getAttribute('data-rb')!=='view')return;e.preventDefault();
+        var i=+t.getAttribute('data-i'),r=RB[i];if(!r||!(r.obj||r.prev))return;
+        assetLoader({name:r.name,type:r.type,obj:r.obj||r.prev,texture:r.it.texture||null,color:r.it.color,vf:r.vf}).then(function(x){
+          if(!x)return;if(x.texture&&!r.it.texture)r.it.texture=x.texture;if(r.obj)r.vf=x.vf;var sel=$('rb-rev').querySelector('select[data-rb=vf][data-i="'+i+'"]');if(sel)sel.value=String(x.vf);rbPreview(i)
+        });
+      };
+      $('rb-clr').onclick=function(){RB=[];rbRender()};
+      $('rb-pub').onclick=function(){
+        var pm=$('rb-pm'),b=$('rb-pub'),out=[],todo=RB.filter(function(r){return r.keep});
+        if(!todo.length){pm.className='msg err';pm.textContent='Nothing selected';return}
+        b.disabled=true;pm.className='msg';
+        (function next(n){
+          if(n>=todo.length){b.disabled=false;pm.className='msg ok';pm.textContent=out.join('\n');RB=RB.filter(function(r){return !r.done});if(RB.length)rbRender();else{$('rb-rev').innerHTML='<h3 style="margin:0 0 8px">Asset loader</h3><div class="msg ok" style="white-space:pre-line">'+esc(out.join('\n'))+'</div><div class="btns"><button class="btn" id="rb-x2">Close</button></div>';$('rb-x2').onclick=function(){$('rb-rev').close()}}load();return}
+          var r=todo[n],it=r.it;pm.textContent=out.concat(['Publishing '+(n+1)+' of '+todo.length+'...']).join('\n');
+          var af=it.assetFile||null;
+          if(r.obj)af={name:it.assetFile.name,data:'data:text/plain;base64,'+btoa(rbText(r))};
+          shrinkTex(it.texture).then(function(tx){return api('POST','/api/admin/items',{name:r.name||it.name,type:r.type,price:$('rb-p').value||0,description:it.description,onSale:$('rb-s').checked,image:it.image,assetFile:af,texture:tx,color:tx||!af?undefined:(it.color||'#b9bcc2'),scale:1,rot:0,offset:{x:0,y:0,z:0}})}).then(function(x){
+            if(x.error)out.push('x '+r.name+': '+x.error);else{r.done=true;out.push('ok '+r.name+' ('+r.type+')'+(r.obj?' - V flip '+(r.vf?'on':'off'):''))}next(n+1)
+          }).catch(function(e){out.push('x '+r.name+': '+e.message);next(n+1)});
+        })(0);
+      };
+    }
+    if($('rb-re'))$('rb-re').onclick=function(){if(RB.length)rbRender();else{var m=$('rb-m');m.className='msg err';m.textContent='Nothing to review yet - press Fetch list first'}};
+    if($('rb-go'))$('rb-go').onclick=function(){
+      var lines=$('rb-i').value.split(/[\n,;]+/).map(function(x){return x.trim()}).filter(Boolean).filter(function(x,i,a){return a.indexOf(x)===i}),m=$('rb-m'),b=$('rb-go'),out=[];
+      if(!lines.length){m.className='msg err';m.textContent='Paste at least one link or ID';return}
+      if(lines.length>100){m.className='msg err';m.textContent='Max 100 at a time';return}
+      b.disabled=true;m.className='msg';m.textContent='';RB=[];rbRender();
+      var vf=+$('rb-vf').value;
+      (function next(i){
+        if(i>=lines.length){b.disabled=false;m.className='msg ok';m.textContent=(out.length?out.join('\n')+'\n':'')+'Fetched '+RB.length+' of '+lines.length+'. Review window opened: check each preview, set Flip V if needed, then Publish selected.';rbRender();return}
+        m.textContent=out.concat(['Fetching '+(i+1)+' of '+lines.length+'...']).join('\n');
+        api('POST','/api/admin/roblox-import',{input:lines[i]}).then(function(r){
+          if(r.error){out.push('x '+lines[i]+': '+r.error);return next(i+1)}
+          var it=r.item,obj=rbObjText(it);
+          RB.push({it:it,name:it.name,type:it.type,obj:obj,prev:obj?null:rbMeshPrev(it),vf:obj?vf:0,keep:true});
+          next(i+1);
+        }).catch(function(e){out.push('x '+lines[i]+': '+e.message);next(i+1)});
+      })(0);
+    };
+    if($('bulk-host')&&window.BulkImport){BulkImport.mount($('bulk-host'));BulkImport.onDone=function(){load()}}
+    var hlPrev=null;
+    function hlOutfit(){return AvatarRenderer.outfit({head:'#1b2a35',torso:'#282b32',leftArm:'#282b32',rightArm:'#282b32',leftLeg:'#1b1b22',rightLeg:'#1b1b22'},[{type:'Headless'}])}
+    if($('hl-go')){
+      if(AvatarRenderer.supported)AvatarRenderer.thumb(hlOutfit(),{w:420,h:420,mode:'full'}).then(function(u){if(u&&$('hl-pv'))$('hl-pv').src=u});
+      $('hl-go').onclick=function(){
+        var m=$('hl-m'),b=this;m.className='msg err';m.textContent='';
+        if(!AvatarRenderer.supported){m.textContent='This browser cannot draw the avatar picture (WebGL is off)';return}
+        api('GET','/api/admin/items').then(function(r){
+          var ex=(r.items||[]).filter(function(i){return i.type==='Headless'&&i.official})[0];
+          if(ex){m.textContent='It is already in the catalog: item #'+ex.id+' ("'+ex.name+'").';return}
+          b.disabled=true;
+          return AvatarRenderer.thumb(hlOutfit(),{w:420,h:420,mode:'full'}).then(function(img){
+            if(!img){m.textContent='Could not render the picture';b.disabled=false;return}
+            return api('POST','/api/admin/items',{name:'Headless Horseman',type:'Headless',price:0,onSale:true,image:img,description:'Lose your head. Wearing this removes your head completely.'}).then(function(x){
+              b.disabled=false;if(x.error){m.textContent=x.error;return}
+              m.className='msg ok';m.textContent='Added as item #'+x.item.id+' (R$ 0). It is in the catalog now.';load();
+            });
+          });
+        });
+      };
+    }
+    if($('bl-go')){
+      var BLC={head:'#a3a2a5',torso:'#1b2a35',leftArm:'#1b2a35',rightArm:'#1b2a35',leftLeg:'#1b2a35',rightLeg:'#1b2a35'},BLCOL='#e9e5d2';
+      function blOutfit(){return AvatarRenderer.outfit(BLC,[{type:'Right Leg',render:{meshUrl:'/models/bone_leg.obj',textureUrl:null,offset:{x:0,y:0,z:0},scale:1,rot:0,color:BLCOL}}])}
+      if(AvatarRenderer.supported)AvatarRenderer.thumb(blOutfit(),{w:420,h:420,mode:'full'}).then(function(u){if(u&&$('bl-pv'))$('bl-pv').src=u});
+      $('bl-go').onclick=function(){
+        var m=$('bl-m'),b=this;m.className='msg err';m.textContent='';
+        if(!AvatarRenderer.supported){m.textContent='This browser cannot draw the picture (WebGL is off)';return}
+        api('GET','/api/admin/items').then(function(r){
+          var ex=(r.items||[]).filter(function(i){return i.name==='Bone Leg'&&i.official})[0];
+          if(ex){m.textContent='It is already in the catalog: item #'+ex.id+'.';return}
+          b.disabled=true;
+          return Promise.all([AvatarRenderer.thumb(blOutfit(),{w:420,h:420,mode:'full'}),fetch('/models/bone_leg.obj').then(function(x){return x.blob()}).then(function(bl){return new Promise(function(ok){var fr=new FileReader();fr.onload=function(){ok(fr.result)};fr.readAsDataURL(bl)})})]).then(function(d){
+            if(!d[0]){m.textContent='Could not render the picture';b.disabled=false;return}
+            return api('POST','/api/admin/items',{name:'Bone Leg',type:'Right Leg',price:0,onSale:true,image:d[0],description:'A skeleton leg. Replaces your right leg.',assetFile:{name:'bone_leg.obj',data:d[1]},color:BLCOL,scale:1,rot:0,offset:{x:0,y:0,z:0}}).then(function(x){
+              b.disabled=false;if(x.error){m.textContent=x.error;return}
+              m.className='msg ok';m.textContent='Added as item #'+x.item.id+' (R$ 0). It is in the catalog now.';load();
+            });
+          });
+        });
+      };
+    }
+    armInit();
+    var INSRC=null;
+    $('in-a').onchange=function(){
+      INSRC=null;var a=this.files[0],inp=this,m=$('in-m');
+      var isObj=a&&/\.obj$/i.test(a.name),isZip=a&&/\.zip$/i.test(a.name);
+      if(!isObj&&!isZip)return;if(a.size>5*1048576)return;
+      var x=$('in-x').files[0];
+      var src=isObj?new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok({name:a.name,obj:r.result,tex:null})};r.onerror=no;r.readAsText(a)}):a.arrayBuffer().then(zipRead);
+      Promise.all([src,x?readFile(x):null]).then(function(d){
+        var sc=d[0];if(d[1])sc.tex=d[1];
+        return assetLoader({name:sc.name,type:$('in-t').value,obj:sc.obj,texture:sc.tex,color:$('in-c').value}).then(function(r){
+          if(r){sc.vf=r.vf;sc.tex=r.texture;INSRC=sc}else inp.value=''
+        });
+      }).catch(function(e){m.className='msg err';m.textContent='Could not open that file in the asset loader: '+e.message});
+    };
+    $('in-go').onclick=function(){
+      var m=$('in-m'),f=$('in-f').files[0],a=$('in-a').files[0];m.className='msg err';m.textContent='';
+      if(!f){m.textContent='Choose a thumbnail image';return}
+      if(f.size>3*1048576){m.textContent='Thumbnail is over 3 MB';return}
+      if(a&&a.size>5*1048576){m.textContent='Asset file is over 5 MB';return}
+      var x=$('in-x').files[0];
+      $('in-go').disabled=true;
+      Promise.all([readFile(f),a?readFile(a):null,x?readFile(x):null]).then(function(d){
+        var af=a?{name:a.name,data:d[1]}:null,tx=d[2];
+        if(a&&INSRC){af={name:INSRC.name,data:'data:text/plain;base64,'+btoa(unescape(encodeURIComponent(INSRC.vf?vFlipText(INSRC.obj):INSRC.obj)))};if(!tx&&INSRC.tex)tx=INSRC.tex}
+        return api('POST','/api/admin/items',{name:$('in-n').value,type:$('in-t').value,price:$('in-p').value,description:$('in-d').value,onSale:$('in-s').checked,limited:$('in-l').value,stock:$('in-k').value,image:d[0],arm:$('in-t').value==='Gear'?armVals():undefined,assetFile:af,
+          texture:tx,color:$('in-c').value,scale:$('in-sc').value,rot:$('in-r').value,offset:{x:$('in-ox').value,y:$('in-oy').value,z:$('in-oz').value}});
+      }).then(function(r){
+        $('in-go').disabled=false;
+        if(r.error){m.textContent=r.error;return}
+        m.className=r.warning?'msg err':'msg ok';m.textContent='Uploaded "'+r.item.name+'".'+(r.warning?' WARNING: '+r.warning:'');$('in-n').value='';$('in-d').value='';$('in-f').value='';$('in-a').value='';$('in-x').value='';INSRC=null;armReset();load();
+      });
+    };
+    load();
+  });
+  function load(){
+    api('GET','/api/admin/items').then(function(r){
+      var its=(r.items||[]).filter(function(i){return i.official});
+      $('ib').innerHTML=its.length?its.map(function(i){
+        return '<tr><td><input type="checkbox" class="bk" data-id="'+i.id+'" style="width:auto;height:auto"></td><td><img alt="" data-mm="'+i.id+'" src="'+esc(i.imageUrl)+'" style="width:44px;height:44px;object-fit:contain;border-radius:4px"></td><td><b>'+esc(i.name)+'</b> <span class="pill" title="Item ID (use it in Give)">ID '+i.id+'</span>'+(i.render&&i.render.effects&&i.render.effects.length?'<br><small style="color:var(--accent)">&#10024; '+esc(i.render.effects.join(', '))+'</small>':'')+'</td><td>'+esc(i.type)+(i.limited?' <span class="pill ok">'+(i.limited==='U'?'Limited U':'Limited')+'</span>':'')+'</td><td>R$ '+i.price+(i.limited?'<br><small>RAP '+(i.rap||'-')+'</small>':'')+'</td><td>'+i.sales+(i.limited?'<br><small>'+i.minted+(i.limited==='U'?' / '+i.stock:'')+' made, '+i.listed+' listed</small>':'')+'</td>'+
+          '<td>'+(i.onSale?'<span class="pill ok">on sale</span>':'<span class="pill pending">off sale</span>')+'</td>'+
+          '<td>'+(i.hasFile?'<a class="btn sm alt" href="/api/admin/items/'+i.id+'/file">'+esc(i.fileName)+'</a>':'-')+'</td>'+
+          '<td><div class="act">'+(can('give')?'<button class="btn sm" data-a="give" data-id="'+i.id+'">Give</button>':'')+'<button class="btn sm alt" data-a="price" data-id="'+i.id+'" data-p="'+i.price+'">Set price</button>'+(i.render&&i.render.meshUrl?'<button class="btn sm alt" data-a="place" data-id="'+i.id+'">Placement &amp; Effects</button>':'')+'<button class="btn sm alt" data-a="info" data-id="'+i.id+'">Edit info</button>'+'<button class="btn sm alt" data-a="ltd" data-id="'+i.id+'" data-l="'+(i.limited||'')+'" data-k="'+(i.stock||100)+'">Limited...</button><button class="btn sm alt" data-a="sale" data-id="'+i.id+'" data-s="'+(i.onSale?0:1)+'">'+(i.onSale?'Take off sale':'Put on sale')+'</button>'+(can('items_delete')?'<button class="btn sm red" data-a="delete" data-id="'+i.id+'">Delete</button>':'')+'</div></td></tr>';
+      }).join(''):'<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px">No official items yet.</td></tr>';
+      /* catalog-style pictures: accessories show their model, clothes show an avatar wearing them */
+      if(AvatarRenderer.supported)its.forEach(function(i){
+        var img=$('ib').querySelector('img[data-mm="'+i.id+'"]');if(!img)return;
+        if(i.render&&i.render.meshUrl)AvatarRenderer.thumb(AvatarRenderer.outfit({},[i],{itemOnly:true}),{w:120,h:120}).then(function(u){if(u&&img.isConnected)img.src=u});
+        else if(['Shirt','Pants','T-Shirt','Headless'].indexOf(i.type)>=0)AvatarRenderer.thumb(AvatarRenderer.outfit({},[i]),{w:120,h:120,mode:'full'}).then(function(u){if(u&&img.isConnected)img.src=u});
+      });
+      var all=$('ib-all'),bar=$('bulk');
+      function picked(){return [].slice.call($('ib').querySelectorAll('.bk:checked')).map(function(c){return +c.dataset.id})}
+      function sync(){var n=picked().length;bar.hidden=!n;$('bk-n').textContent=n}
+      all.checked=false;all.onchange=function(){$('ib').querySelectorAll('.bk').forEach(function(c){c.checked=all.checked});sync()};
+      $('ib').querySelectorAll('.bk').forEach(function(c){c.onchange=sync});sync();
+      bar.querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        var ids=picked();if(!ids.length)return;
+        function go(o){return api('POST','/api/admin/items/bulk',Object.assign({ids:ids},o)).then(load2)}
+        if(b.dataset.b==='percent')ask('Change price by %','Applies to '+ids.length+' item(s). Use a negative number for a discount (e.g. -20 = 20% off).',[{id:'p',label:'Percent',type:'number',value:'-10'}],'Apply').then(function(v){if(v)go({action:'percent',percent:+v.p})});
+        else go({action:b.dataset.b});
+      }});
+      $('ib').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        var id=b.dataset.id,a=b.dataset.a;
+        if(a==='info'){var it0=its.filter(function(x){return x.id===+id})[0];
+          return ask('Edit item','',[{id:'n',label:'Name',value:it0.name},{id:'d',label:'Description',value:it0.description||''},{id:'t',label:'Type',type:'select',options:[it0.type].concat(TYPES.filter(function(t){return t!==it0.type}))}],'Save').then(function(v){if(v)api('POST','/api/admin/items/'+id+'/update',{name:v.n,description:v.d,type:v.t}).then(load2)})}
+        if(a==='give'){var it1=its.filter(function(x){return x.id===+id})[0];
+          return ask('Give "'+it1.name+'" (ID '+id+')','Type the username or user ID of the player who should get it.',[{id:'u',label:'Username or user ID',value:''}],'Give').then(function(v){
+            if(!v||!v.u.trim())return;api('POST','/api/admin/give',{user:v.u,itemId:id}).then(function(r){alert(r.error?r.error:'Gave "'+it1.name+'" to '+r.user.username+'.')})})}
+        if(a==='price')ask('Set price','',[{id:'p',label:'Price (R$)',type:'number',value:b.dataset.p,min:0}],'Save').then(function(v){if(v)api('POST','/api/admin/items/'+id+'/update',{price:v.p}).then(load2)});
+        else if(a==='ltd')ask('Limited settings','Type L (resale only), U (numbered, Nyxo sells a set stock) or leave blank for a normal item. Stock only matters for U. Blank turns a limited that already has owners into a normal item: every owner keeps it, the numbered copies and resale listings are removed (use Put on sale afterwards if people should be able to buy it).',[{id:'l',label:'Limited type (blank, L or U)',type:'text',value:b.dataset.l},{id:'k',label:'Stock (U only)',type:'number',value:b.dataset.k,min:1}],'Save').then(function(v){if(v)api('POST','/api/admin/items/'+id+'/update',{limited:v.l,stock:v.k}).then(load2)});
+        else if(a==='sale')api('POST','/api/admin/items/'+id+'/update',{onSale:b.dataset.s==='1'}).then(load2);
+        else if(a==='place')placement(its.filter(function(x){return x.id===+id})[0]).then(load2);
+        else ask('Delete this item permanently?','It is also removed from every inventory.',[],'Delete',true).then(function(v){if(v)api('POST','/api/admin/items/'+id+'/delete',{}).then(load2)});
+      }});
+    });
+  }
+  function load2(x){if(x&&x.error)alert(x.error);load()}
+}
+
+/* ---------------- bans ---------------- */
+function bans(){
+  $('main').innerHTML='<h2>Bans</h2><div class="panel"><h3 style="margin-top:0">Ban a user</h3><div class="form"><div><label>Username</label><input id="bn-u"></div><div><label>Reason</label><input id="bn-r" maxlength="200"></div><div><label>'+(can('perm_ban')?'Days (0 = permanent)':'Days (1 to 7)')+'</label><input id="bn-d" type="number" min="'+(can('perm_ban')?0:1)+'" value="'+(can('perm_ban')?0:7)+'"></div><div><button class="btn red" id="bn-go">Ban</button></div></div><div class="msg" id="bn-m"></div></div>'+
+    '<h3>Currently banned</h3><div class="tw"><table><thead><tr><th>Username</th><th>Email</th><th>Discord ID</th><th>Reason</th><th>By</th><th>When</th><th>Until</th><th></th></tr></thead><tbody id="bb"></tbody></table></div>';
+  function load(){
+    api('GET','/api/admin/users').then(function(r){
+      var b=(r.users||[]).filter(function(u){return u.banned});
+      $('bb').innerHTML=b.length?b.map(function(u){return '<tr><td><b>'+esc(u.username)+'</b></td><td>'+esc(u.email)+'</td><td class="m">'+esc(u.discordId)+'</td><td>'+esc(u.banned.reason)+'</td><td>'+esc(u.banned.by)+'</td><td>'+fmt(u.banned.at)+'</td><td>'+(u.banned.until?fmt(u.banned.until):'permanent')+'</td><td><button class="btn sm" data-id="'+u.id+'">Unban</button></td></tr>'}).join(''):'<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px">Nobody is banned.</td></tr>';
+      $('bb').querySelectorAll('button').forEach(function(x){x.onclick=function(){once(x,function(){return api('POST','/api/admin/users/'+x.dataset.id+'/unban',{}).then(function(r){if(r.error)alert(r.error);load()})})}});
+    });
+  }
+  $('bn-go').onclick=function(){
+    var m=$('bn-m');m.className='msg err';m.textContent='';var name=$('bn-u').value.trim().toLowerCase();
+    if(!name){m.textContent='Enter a username';return}
+    api('GET','/api/admin/users?q='+encodeURIComponent(name)).then(function(r){
+      var u=(r.users||[]).filter(function(x){return x.username.toLowerCase()===name})[0];
+      if(!u){m.textContent='No user with that exact username';return}
+      return api('POST','/api/admin/users/'+u.id+'/ban',{reason:$('bn-r').value,days:+$('bn-d').value}).then(function(x){
+        if(x.error){m.textContent=x.error;return}
+        m.className='msg ok';m.textContent=u.username+' was banned.';$('bn-u').value='';$('bn-r').value='';load();
+      });
+    });
+  };
+  load();
+}
+
+/* ---------------- log ---------------- */
+/* ---------------- backup: export / import everything as a .zip (Owner only) ---------------- */
+function backupTab(){
+  $('main').innerHTML='<h2>Backup &mdash; Export / Import</h2>'+
+    '<h3>Export all data</h3><div class="panel"><p style="margin:0 0 14px;color:var(--muted)">Downloads one .zip with the whole database (users, items, inventories, groups, forums, promo codes, settings, activity log, login sessions), every uploaded picture / texture, the raw asset files and the Owner panel password. <b>It contains password hashes &mdash; keep it private.</b></p>'+
+    '<a class="btn" id="bk-x" href="/api/admin/export" download>Export everything (.zip)</a></div>'+
+    '<h3>Import data</h3><div class="panel"><p style="margin:0 0 14px;color:var(--muted)">Pick a backup .zip made by Export. The current database is <b>replaced</b> by the one in the zip (a safety copy is saved first as <code>data/db.backup-before-import-&hellip;.json</code>). Uploaded files in the zip are added or overwritten; files that are not in the zip are kept.</p>'+
+    '<div class="tools"><input id="bk-f" type="file" accept=".zip,application/zip"><button class="btn red" id="bk-i" disabled>Import</button></div><div id="bk-m" style="margin-top:12px"></div></div>';
+  var f=$('bk-f'),b=$('bk-i'),m=$('bk-m');
+  function say(t,bad){m.style.color=bad?'#ff6fc0':'#5fd3a0';m.textContent=t}
+  f.onchange=function(){b.disabled=!f.files.length;m.textContent=''};
+  b.onclick=function(){
+    var file=f.files[0];if(!file)return;
+    ask('Import "'+file.name+'"?','This replaces ALL current data (users, items, groups, forums...) with the contents of the backup. Type IMPORT to confirm.',[{id:'c',label:'Type IMPORT',type:'text',placeholder:'IMPORT'}],'Import everything',true).then(function(v){
+      if(!v)return;if(String(v.c).trim()!=='IMPORT'){say('Not confirmed - nothing was changed.',true);return}
+      b.disabled=true;f.disabled=true;say('Uploading and importing ('+Math.round(file.size/1048576*10)/10+' MB)... do not close this page.');
+      fetch('/api/admin/import',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/zip'},body:file}).then(function(r){
+        return r.json().catch(function(){return{}}).then(function(j){
+          if(r.status===401){location.href='/';return}
+          if(!r.ok||j.error){say(j.error||'Import failed ('+r.status+')',true);b.disabled=false;f.disabled=false;return}
+          say('Imported: '+j.users+' users, '+j.items+' items, '+j.files+' files'+(j.skipped?' ('+j.skipped+' unknown entries skipped)':'')+'.'+(j.stayLoggedIn?' Reloading...':' You are not in this backup, so you need to log in again. Redirecting...'));
+          setTimeout(function(){if(j.stayLoggedIn)location.reload();else location.href='/'},2200);
+        });
+      },function(){say('Could not reach the server',true);b.disabled=false;f.disabled=false});
+    });
+  };
+}
+function logTab(){
+  $('main').innerHTML='<h2>Activity Log</h2><div class="tw"><table><thead><tr><th>When</th><th>Admin</th><th>Action</th><th>Details</th></tr></thead><tbody id="lb"></tbody></table></div>';
+  api('GET','/api/admin/logs').then(function(r){
+    var l=r.logs||[];
+    $('lb').innerHTML=l.length?l.map(function(e){return '<tr><td>'+fmt(e.t)+'</td><td>'+esc(e.admin)+'</td><td>'+esc(e.action)+'</td><td>'+esc(e.target)+'</td></tr>'}).join(''):'<tr><td colspan="4" style="text-align:center;color:var(--muted);padding:24px">No activity yet.</td></tr>';
+  });
+}
+
+/* ---------------- custom effects library ---------------- */
+var FXM={static:'Static (one picture)',pulse:'Pulse (breathing)',spin:'Spin',rise:'Rise (floats upwards)',orbit:'Orbit (circles the item)',twinkle:'Twinkle (random sparkle)'};
+function fxLib(){
+  $('main').innerHTML='<h2>Effects</h2><div class="panel"><h3 style="margin-top:0">Upload a custom effect</h3><div class="form">'+
+    '<div><label>Name</label><input id="fx-n" maxlength="40" placeholder="e.g. Blue flame"></div>'+
+    '<div><label>Picture (PNG with transparency is best, max 1 MB)</label><input id="fx-f" type="file" accept="image/png,image/webp,image/gif,image/jpeg"></div>'+
+    '<div><label>Motion</label><select id="fx-m">'+Object.keys(FXM).map(function(k){return '<option value="'+k+'"'+(k==='rise'?' selected':'')+'>'+FXM[k]+'</option>'}).join('')+'</select></div>'+
+    '<div><label>Size (studs)</label><input id="fx-s" type="number" step="0.05" min="0.05" max="5" value="0.6"></div>'+
+    '<div><label>How many</label><input id="fx-c" type="number" min="1" max="24" value="6"></div>'+
+    '<div><label>Speed</label><input id="fx-v" type="number" step="0.1" min="0.1" max="5" value="1"></div>'+
+    '<div><label>Opacity</label><input id="fx-o" type="number" step="0.05" min="0.05" max="1" value="1"></div>'+
+    '<div><label>Blending</label><select id="fx-b"><option value="add">Glowing (additive)</option><option value="normal">Normal</option></select></div>'+
+    '<div><button class="btn" id="fx-go">Add effect</button></div><div class="full"><div class="msg" id="fx-msg"></div></div></div>'+
+    '<div class="note">After adding it here, open any item in <b>Items &amp; Accessories &rarr; Placement &amp; Effects</b>, tick the effect and drag it where you want it. Animated GIFs show their first frame only.</div></div>'+
+    '<h3>Your effects</h3><div id="fx-list" class="tw">Loading...</div>';
+  $('fx-go').onclick=function(){
+    var m=$('fx-msg');m.className='msg err';m.textContent='';var f=$('fx-f').files[0];
+    if(!f){m.textContent='Choose a picture first';return}
+    readFile(f).then(function(img){return api('POST','/api/admin/fx',{name:$('fx-n').value,image:img,mode:$('fx-m').value,size:$('fx-s').value,count:$('fx-c').value,speed:$('fx-v').value,opacity:$('fx-o').value,blend:$('fx-b').value})}).then(function(r){
+      if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent='Added "'+r.effect.name+'".';$('fx-n').value='';$('fx-f').value='';list()});
+  };
+  function list(){api('GET','/api/admin/fx').then(function(r){
+    var L=r.effects||[];
+    $('fx-list').innerHTML=L.length?'<table><thead><tr><th></th><th>Name</th><th>Motion</th><th>Size</th><th>Count</th><th>Speed</th><th>Opacity</th><th>Blend</th><th></th></tr></thead><tbody>'+L.map(function(e){
+      return '<tr data-id="'+esc(e.id)+'"><td><img src="'+esc(e.url)+'" alt="" style="width:46px;height:46px;object-fit:contain;background:#282b32;border-radius:8px"></td>'+
+        '<td><input data-k="name" value="'+esc(e.name)+'" maxlength="40" style="min-width:120px"></td>'+
+        '<td><select data-k="mode">'+Object.keys(FXM).map(function(k){return '<option value="'+k+'"'+(k===e.mode?' selected':'')+'>'+FXM[k]+'</option>'}).join('')+'</select></td>'+
+        '<td><input data-k="size" type="number" step="0.05" value="'+e.size+'" style="width:70px"></td><td><input data-k="count" type="number" value="'+e.count+'" style="width:60px"></td>'+
+        '<td><input data-k="speed" type="number" step="0.1" value="'+e.speed+'" style="width:64px"></td><td><input data-k="opacity" type="number" step="0.05" value="'+e.opacity+'" style="width:70px"></td>'+
+        '<td><select data-k="blend"><option value="add"'+(e.blend==='add'?' selected':'')+'>Glow</option><option value="normal"'+(e.blend==='normal'?' selected':'')+'>Normal</option></select></td>'+
+        '<td><div class="act"><button class="btn sm" data-a="save">Save</button><label class="btn sm alt" style="margin:0;cursor:pointer">Image<input type="file" accept="image/*" data-a="img" hidden></label><button class="btn sm alt" data-a="del">Delete</button></div></td></tr>'}).join('')+'</tbody></table>':'<div class="note">No custom effects yet.</div>';
+    document.querySelectorAll('#fx-list tr[data-id]').forEach(function(tr){
+      var id=tr.dataset.id;
+      function vals(){var o={};tr.querySelectorAll('[data-k]').forEach(function(i){o[i.dataset.k]=i.value});return o}
+      tr.querySelector('[data-a=save]').onclick=function(){api('POST','/api/admin/fx/'+id+'/update',vals()).then(function(x){if(x.error)alert(x.error);else list()})};
+      tr.querySelector('[data-a=del]').onclick=function(){if(confirm('Delete this effect? It is removed from every item using it.'))api('POST','/api/admin/fx/'+id+'/delete',{}).then(function(x){if(x.error)alert(x.error);else list()})};
+      tr.querySelector('[data-a=img]').onchange=function(){var f=this.files[0];if(!f)return;readFile(f).then(function(img){var o=vals();o.image=img;return api('POST','/api/admin/fx/'+id+'/update',o)}).then(function(x){if(x.error)alert(x.error);else list()})};
+    });
+  })}
+  list();
+}
+
+/* ---------------- placement editor: arrow buttons + live 3D preview ----------------
+ * No auto-fit any more: the mesh is drawn at its own size x Scale and placed by hand.
+ * Arrows are relative to the view you are looking from (Front / Side / Back), so "right" is always right on screen. */
+var PL_VIEW={'Hat':{d:7.5,ty:4.9},'Hair':{d:7.5,ty:4.9},'Face Accessory':{d:5.5,ty:4.6},'Neck':{d:6.5,ty:3.9},'Shoulder':{d:7.5,ty:3.8},'Front':{d:8,ty:3.2},'Back':{d:8,ty:3.2},'Waist':{d:9,ty:2.4},'Gear':{d:10,ty:2.4}};
+function placement(it){
+  return api('GET','/api/admin/fx').then(function(lr){var LIB=(lr&&lr.effects)||[];return new Promise(function(done){
+    var r=it.render||{},o=r.offset||{x:0,y:0,z:0};
+    var arm0=r.arm||{r:{},l:{}},isGear=it.type==='Gear';
+    var S={cx:(r.fxCustom||[]).map(function(c){return{id:c.id,x:+c.x||0,y:+c.y||0,z:+c.z||0,k:+c.k||1,anchor:c.anchor||'center'}}),fo:{x:+(r.fxOff&&r.fxOff.x)||0,y:+(r.fxOff&&r.fxOff.y)||0,z:+(r.fxOff&&r.fxOff.z)||0},fx:(r.effects||[]).slice(),fxColor:r.fxColor||null,fxI:+r.fxI||1,x:+o.x||0,y:+o.y||0,z:+o.z||0,rot:+r.rot||0,rotX:+r.rotX||0,rotZ:+r.rotZ||0,scale:r.scale>0?+r.scale:1,color:r.color||'#b9bcc2',
+      rf:+(arm0.r&&arm0.r.f)||0,ro:+(arm0.r&&arm0.r.o)||0,lf:+(arm0.l&&arm0.l.f)||0,lo:+(arm0.l&&arm0.l.o)||0};
+    var step=0.1,R=null,viewName='front';
+    var d=document.createElement('dialog');d.className='pl';
+    d.innerHTML='<form method="dialog"><h3>Placement: '+esc(it.name)+' <span class="pill adm">'+esc(it.type)+'</span></h3>'+
+      '<div class="pl-body"><div class="pl-view"><canvas id="pl-cv" width="340" height="420"></canvas>'+
+        '<div class="seg" id="pl-views"><button type="button" data-v="front" class="on">Front</button><button type="button" data-v="side">Side</button><button type="button" data-v="back">Back</button><button type="button" data-v="top">Top</button></div>'+
+        '<div class="note" style="margin:8px 2px 0">Drag to rotate, wheel to zoom.</div></div>'+
+      '<div class="pl-ctl">'+
+        '<div><h4>Move step</h4><div class="seg" id="pl-step"><button type="button" data-s="0.01">0.01</button><button type="button" data-s="0.05">0.05</button><button type="button" data-s="0.1" class="on">0.1</button><button type="button" data-s="0.25">0.25</button><button type="button" data-s="0.5">0.5</button></div></div>'+
+        '<div><h4>Move</h4><div class="row2" style="align-items:flex-start;gap:22px"><div class="pad">'+
+          '<span></span><button type="button" class="ab" data-m="up" title="Up">&#9650;</button><span></span>'+
+          '<button type="button" class="ab" data-m="left" title="Left">&#9664;</button><button type="button" class="ab" data-m="reset" title="Centre it" style="font-size:13px">0</button><button type="button" class="ab" data-m="right" title="Right">&#9654;</button>'+
+          '<span></span><button type="button" class="ab" data-m="down" title="Down">&#9660;</button><span></span></div>'+
+          '<div style="display:flex;flex-direction:column;gap:6px"><button type="button" class="ab txt" data-m="near" title="Towards the camera">Closer</button><button type="button" class="ab txt" data-m="far" title="Away from the camera">Further</button></div></div></div>'+
+        '<div><h4>Turn</h4><div class="row2"><button type="button" class="ab txt" data-m="rl">&#10226; Left</button><div class="readout" id="pl-rv"></div><button type="button" class="ab txt" data-m="rr">Right &#10227;</button></div></div>'+
+        (isGear?'<div><h4>Tilt (nose up / down)</h4><div class="row2"><button type="button" class="ab txt" data-m="tx-">&#9650; Up</button><div class="readout" id="pl-tx"></div><button type="button" class="ab txt" data-m="tx+">Down &#9660;</button></div></div>'+
+          '<div><h4>Roll (lean left / right)</h4><div class="row2"><button type="button" class="ab txt" data-m="rz-">&#10226; Lean</button><div class="readout" id="pl-rz"></div><button type="button" class="ab txt" data-m="rz+">Lean &#10227;</button></div></div>'+
+          '<div><h4>Right arm (his right, screen left from the front)</h4><div class="row2"><button type="button" class="ab txt" data-m="rf-">&#9660; Lower</button><div class="readout" id="pl-rf"></div><button type="button" class="ab txt" data-m="rf+">Raise &#9650;</button></div><div class="row2" style="margin-top:6px"><button type="button" class="ab txt" data-m="ro-">In</button><div class="readout" id="pl-ro"></div><button type="button" class="ab txt" data-m="ro+">Out</button></div></div>'+
+          '<div><h4>Left arm</h4><div class="row2"><button type="button" class="ab txt" data-m="lf-">&#9660; Lower</button><div class="readout" id="pl-lf"></div><button type="button" class="ab txt" data-m="lf+">Raise &#9650;</button></div><div class="row2" style="margin-top:6px"><button type="button" class="ab txt" data-m="lo-">In</button><div class="readout" id="pl-lo"></div><button type="button" class="ab txt" data-m="lo+">Out</button></div></div>':'')+
+        '<div><h4>Size</h4><div class="row2"><button type="button" class="ab txt" data-m="sm">&minus; Smaller</button><div class="readout" id="pl-sv"></div><button type="button" class="ab txt" data-m="sp">+ Bigger</button></div></div>'+
+        '<div><h4>Effects <span class="pill adm" id="pl-fxn"></span></h4><div class="fxg" id="pl-fx">'+(STATS.effects||[]).map(function(e){return '<label class="fxc"><input type="checkbox" data-fx="'+esc(e.id)+'"> '+esc(e.label)+'</label>'}).join('')+'</div>'+
+          '<div class="row2" style="margin-top:8px"><label style="margin:0">Effect colour</label><input id="pl-fc" type="color" value="#ffb347" style="padding:2px;height:34px;width:56px"><button type="button" class="btn sm alt" id="pl-fcx">Automatic</button><label style="margin:0 0 0 6px">Strength</label><input id="pl-fi" type="range" min="0.2" max="3" step="0.1" style="width:110px;padding:0"></div>'+
+          '<div class="note" style="margin:6px 0 0">Fire, Sparkles, Smoke and Frost are animated particles; the others change how the model looks or moves. The picture in the catalog shows them frozen mid-animation.</div></div>'+
+        '<div><h4>Custom effects <span class="pill adm" id="pl-cxn"></span></h4><div id="pl-cx">'+(LIB.length?LIB.map(function(e){return '<div class="cxr" data-id="'+esc(e.id)+'" style="margin-bottom:6px"><label class="fxc"><input type="checkbox" data-cx="'+esc(e.id)+'"><img src="'+esc(e.url)+'" alt="" style="width:22px;height:22px;object-fit:contain;background:#282b32;border-radius:4px"> '+esc(e.name)+'</label><div class="cxn" hidden style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:6px"><div><label style="font-size:10px;margin:0">X</label><input type="number" step="0.05" data-f="x"></div><div><label style="font-size:10px;margin:0">Y</label><input type="number" step="0.05" data-f="y"></div><div><label style="font-size:10px;margin:0">Z</label><input type="number" step="0.05" data-f="z"></div><div><label style="font-size:10px;margin:0">Size &times;</label><input type="number" step="0.1" min="0.1" data-f="k"></div><div><label style="font-size:10px;margin:0">From</label><select data-f="anchor"><option value="center">Middle</option><option value="top">Top</option><option value="bottom">Bottom</option></select></div></div></div>'}).join(''):'<div class="note">No custom effects yet. Upload some in the <b>Effects</b> tab.</div>')+'</div></div>'+
+        '<div><h4>Move the built-in effects</h4><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div><label style="font-size:10px;margin:0">X</label><input id="pl-fox" type="number" step="0.05"></div><div><label style="font-size:10px;margin:0">Y (up)</label><input id="pl-foy" type="number" step="0.05"></div><div><label style="font-size:10px;margin:0">Z</label><input id="pl-foz" type="number" step="0.05"></div></div><div class="note" style="margin:6px 0 0">Shifts fire, sparkles, smoke and frost. Custom effects have their own X / Y / Z above.</div></div>'+
+        '<div class="row2"><label style="margin:0">Colour (no texture)</label><input id="pl-c" type="color" value="'+esc(S.color)+'" style="padding:2px;height:34px;width:60px"><button type="button" class="btn sm alt" id="pl-reset" style="margin-left:auto">Reset all</button></div>'+
+        '<details><summary>Exact numbers</summary><div class="xg"><div><label>X</label><input id="pl-x" type="number" step="0.01"></div><div><label>Y</label><input id="pl-y" type="number" step="0.01"></div><div><label>Z</label><input id="pl-z" type="number" step="0.01"></div><div><label>Turn (deg)</label><input id="pl-r" type="number" step="1"></div><div><label>Scale</label><input id="pl-s" type="number" step="0.01" min="0.01"></div>'+(isGear?'<div><label>Tilt</label><input id="pl-tx" type="number" step="1"></div><div><label>Roll</label><input id="pl-rz" type="number" step="1"></div><div><label>R arm fwd</label><input id="pl-rf" type="number" step="1"></div><div><label>R arm out</label><input id="pl-ro" type="number" step="1"></div><div><label>L arm fwd</label><input id="pl-lf" type="number" step="1"></div><div><label>L arm out</label><input id="pl-lo" type="number" step="1"></div>':'')+'</div></details>'+
+      '</div></div>'+
+      '<div class="kbd">Keys: <kbd>&larr;</kbd><kbd>&rarr;</kbd><kbd>&uarr;</kbd><kbd>&darr;</kbd> move &middot; <kbd>W</kbd><kbd>S</kbd> closer / further &middot; <kbd>Q</kbd><kbd>E</kbd> turn &middot; (gear: <kbd>R</kbd><kbd>F</kbd> tilt, <kbd>Z</kbd><kbd>X</kbd> roll) &middot; <kbd>-</kbd><kbd>+</kbd> size &middot; hold <kbd>Shift</kbd> for fine steps</div>'+
+      '<div class="btns"><button class="btn alt" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok">Save</button></div></form>';
+    document.body.appendChild(d);d.showModal();
+    var cv=d.querySelector('#pl-cv');
+    function q(i){return d.querySelector(i)}
+    function rd(n){return Math.round(n*1000)/1000}
+    function sync(){
+      q('#pl-rv').textContent=S.rot+'°';q('#pl-sv').textContent='x'+rd(S.scale);
+      var ex=[['x','x'],['y','y'],['z','z'],['r','rot'],['s','scale']];if(isGear)ex=ex.concat([['tx','rotX'],['rz','rotZ'],['rf','rf'],['ro','ro'],['lf','lf'],['lo','lo']]);
+      ex.forEach(function(p){var el=q('input#pl-'+p[0]);if(el&&document.activeElement!==el)el.value=rd(S[p[1]])});
+      if(isGear)['tx','rz','rf','ro','lf','lo'].forEach(function(k){var el=q('div#pl-'+k);if(el)el.textContent=rd(S[{tx:'rotX',rz:'rotZ'}[k]||k])+'°'});
+    }
+    function show(){
+      sync();if(!R)return;
+      R.set({colors:{},accessories:[{fxCustom:S.cx.map(function(c){var e=LIB.filter(function(x){return x.id===c.id})[0];return e?Object.assign({},e,{x:c.x,y:c.y,z:c.z,k:c.k,anchor:c.anchor}):null}).filter(Boolean),fxOff:S.fo,effects:S.fx,fxColor:S.fxColor,fxI:S.fxI,type:it.type,meshUrl:r.meshUrl,textureUrl:r.textureUrl,offset:{x:S.x,y:S.y,z:S.z},scale:S.scale,rot:S.rot,rotX:S.rotX,rotZ:S.rotZ,color:S.color,arm:isGear?{r:{f:S.rf,o:S.ro},l:{f:S.lf,o:S.lo}}:null}]});
+    }
+    /* directions follow the camera: snap "screen right" to the nearest avatar axis so numbers stay clean */
+    function axes(){
+      var yaw=R?R.state.yaw:0,th=Math.PI+yaw,c=Math.cos(th),sn=Math.sin(th);
+      var right=Math.abs(c)>=Math.abs(sn)?{ax:'x',sg:c>0?1:-1}:{ax:'z',sg:sn>0?1:-1};
+      var depth=Math.abs(c)>=Math.abs(sn)?{ax:'z',sg:c>0?1:-1}:{ax:'x',sg:sn>0?-1:1};   /* sg = sign that moves TOWARDS the camera */
+      return {right:right,depth:depth};
+    }
+    function act(m,fine){
+      var st=fine?0.01:step,a=axes();
+      if(m==='left'||m==='right'){var sg=(m==='right'?1:-1)*a.right.sg;S[a.right.ax]+=sg*st}
+      else if(m==='up')S.y+=st;else if(m==='down')S.y-=st;
+      else if(m==='far'||m==='near'){var g=(m==='near'?1:-1)*a.depth.sg;S[a.depth.ax]+=g*st}
+      else if(m==='reset'){S.x=0;S.y=0;S.z=0}
+      else if(m==='rl')S.rot-=fine?1:5;else if(m==='rr')S.rot+=fine?1:5;
+      else if(/^(tx|rz|rf|ro|lf|lo)[+-]$/.test(m)){var kk={tx:'rotX',rz:'rotZ'}[m.slice(0,2)]||m.slice(0,2),dd=(m.slice(-1)==='+'?1:-1)*(fine?1:5);S[kk]=Math.max(-180,Math.min(180,Math.round(S[kk]+dd)))}
+      else if(m==='sp')S.scale*=fine?1.01:1.05;else if(m==='sm')S.scale/=fine?1.01:1.05;
+      ['x','y','z'].forEach(function(k){S[k]=Math.max(-20,Math.min(20,rd(S[k])))});
+      S.rot=((Math.round(S.rot)+540)%360)-180;S.scale=Math.max(0.01,Math.min(100,rd(S.scale)));
+      show();
+    }
+    d.querySelectorAll('[data-m]').forEach(function(b){
+      var t=null,iv=null;
+      function stop(){clearTimeout(t);clearInterval(iv);b.classList.remove('hold')}
+      b.addEventListener('pointerdown',function(e){e.preventDefault();b.classList.add('hold');act(b.dataset.m,e.shiftKey);
+        if(b.dataset.m==='reset')return;t=setTimeout(function(){iv=setInterval(function(){act(b.dataset.m,e.shiftKey)},70)},380)});
+      ['pointerup','pointerleave','pointercancel'].forEach(function(ev){b.addEventListener(ev,stop)});
+      b.addEventListener('click',function(e){e.preventDefault()});
+    });
+    q('#pl-step').onclick=function(e){var b=e.target.closest('button');if(!b)return;step=+b.dataset.s;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)})};
+    function setView(v){
+      viewName=v;d.querySelectorAll('#pl-views button').forEach(function(x){x.classList.toggle('on',x.dataset.v===v)});
+      if(!R)return;var st=R.state;
+      st.spin=false;st.yaw={front:0,side:-Math.PI/2,back:Math.PI,top:0}[v];st.pitch=v==='top'?0.9:0.04;R.draw();
+    }
+    q('#pl-views').onclick=function(e){var b=e.target.closest('button');if(b)setView(b.dataset.v)};
+    q('#pl-c').oninput=function(){S.color=this.value;show()};
+    function fxSync(){
+      d.querySelectorAll('[data-fx]').forEach(function(c){c.checked=S.fx.indexOf(c.dataset.fx)>=0;c.parentNode.classList.toggle('on',c.checked)});
+      q('#pl-fxn').textContent=S.fx.length+' on';q('#pl-fi').value=S.fxI;if(S.fxColor)q('#pl-fc').value=S.fxColor;q('#pl-fcx').classList.toggle('on',!S.fxColor);
+    }
+    d.querySelectorAll('[data-fx]').forEach(function(c){c.onchange=function(){
+      var id=c.dataset.fx,i=S.fx.indexOf(id);
+      if(c.checked&&i<0){if(S.fx.length>=5){c.checked=false;alert('At most 5 effects per item');return}S.fx.push(id)}else if(!c.checked&&i>=0)S.fx.splice(i,1);
+      fxSync();show()}});
+    q('#pl-fc').oninput=function(){S.fxColor=this.value;fxSync();show()};
+    q('#pl-fcx').onclick=function(){S.fxColor=null;fxSync();show()};
+    q('#pl-fi').oninput=function(){S.fxI=+this.value;show()};
+    function cxSync(){
+      d.querySelectorAll('.cxr').forEach(function(row){
+        var c=S.cx.filter(function(x){return x.id===row.dataset.id})[0],cb=row.querySelector('[data-cx]'),box=row.querySelector('.cxn');
+        cb.checked=!!c;cb.parentNode.classList.toggle('on',!!c);box.hidden=!c;
+        if(c)box.querySelectorAll('[data-f]').forEach(function(i){if(document.activeElement!==i)i.value=c[i.dataset.f]});
+      });
+      q('#pl-cxn').textContent=S.cx.length+' on';
+      [['x','fox'],['y','foy'],['z','foz']].forEach(function(p){var el=q('#pl-'+p[1]);if(document.activeElement!==el)el.value=rd(S.fo[p[0]])});
+    }
+    d.querySelectorAll('.cxr').forEach(function(row){
+      var id=row.dataset.id;
+      row.querySelector('[data-cx]').onchange=function(){
+        var i=S.cx.findIndex(function(x){return x.id===id});
+        if(this.checked&&i<0){if(S.cx.length>=5){this.checked=false;alert('At most 5 custom effects per item');return}S.cx.push({id:id,x:0,y:0,z:0,k:1,anchor:'center'})}else if(!this.checked&&i>=0)S.cx.splice(i,1);
+        cxSync();show()};
+      row.querySelectorAll('[data-f]').forEach(function(inp){inp.oninput=function(){var c=S.cx.filter(function(x){return x.id===id})[0];if(!c)return;
+        if(inp.dataset.f==='anchor')c.anchor=inp.value;else{var v=parseFloat(inp.value);if(!isFinite(v))return;c[inp.dataset.f]=inp.dataset.f==='k'?Math.max(0.1,v):v}show()}});
+    });
+    [['x','fox'],['y','foy'],['z','foz']].forEach(function(p){q('#pl-'+p[1]).oninput=function(){var v=parseFloat(this.value);if(!isFinite(v))return;S.fo[p[0]]=v;show()}});
+    cxSync();
+    fxSync();
+    var nin=[['x','x'],['y','y'],['z','z'],['r','rot'],['s','scale']];if(isGear)nin=nin.concat([['tx','rotX'],['rz','rotZ'],['rf','rf'],['ro','ro'],['lf','lf'],['lo','lo']]);
+    nin.forEach(function(p){q('input#pl-'+p[0]).oninput=function(){var v=parseFloat(this.value);if(!isFinite(v))return;S[p[1]]=p[0]==='s'?Math.max(0.01,v):v;show()}});
+    q('#pl-reset').onclick=function(){S.x=S.y=S.z=0;S.rot=S.rotX=S.rotZ=0;S.rf=S.ro=S.lf=S.lo=0;S.scale=1;show()};
+    function key(e){
+      if(e.target&&e.target.matches&&e.target.matches('input,select,textarea,summary'))return;
+      var m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',w:'near',W:'near',s:'far',S:'far',q:'rl',Q:'rl',e:'rr',E:'rr','+':'sp','=':'sp','-':'sm','_':'sm'}[e.key];
+      if(!m&&isGear)m={r:'tx-',R:'tx-',f:'tx+',F:'tx+',z:'rz-',Z:'rz-',x:'rz+',X:'rz+'}[e.key];
+      if(!m)return;e.preventDefault();act(m,e.shiftKey);
+    }
+    d.addEventListener('keydown',key);
+    if(AvatarRenderer.supported){R=AvatarRenderer.create(cv);if(R){R.interactive();var pv=PL_VIEW[it.type]||{d:9,ty:3.2};R.state.dist=pv.d;R.state.ty=pv.ty;R.state.yaw=0;R.state.pitch=0.04;R.state.spin=false}}
+    show();
+    d.addEventListener('close',function(){
+      var ok=d.returnValue==='ok';if(R)R.destroy();d.remove();
+      if(!ok)return done();
+      api('POST','/api/admin/items/'+it.id+'/update',Object.assign({scale:S.scale,rot:S.rot,color:S.color,offset:{x:S.x,y:S.y,z:S.z},effects:S.fx,fxColor:S.fxColor||'',fxI:S.fxI,fxCustom:S.cx,fxOff:S.fo},isGear?{rotX:S.rotX,rotZ:S.rotZ,arm:{r:{f:S.rf,o:S.ro},l:{f:S.lf,o:S.lo}}}:{})).then(function(x){if(x.error)alert(x.error);done(x)});
+    });
+  })});
+}
+
+
+/* ---------------- groups: verify, shop lock, remove members, delete ---------------- */
+function groupsTab(){
+  var VFI='<span class="pill ok">&#10003; verified</span>';
+  $('main').innerHTML='<h2>Groups</h2><div class="panel"><div class="tools"><input id="gq" placeholder="Search by group name, ID or owner" style="width:340px"><button class="btn" id="gs">Search</button></div>'+
+    '<div class="note" id="gsum"></div></div><div class="tw"><table><thead><tr><th></th><th>Group</th><th>Owner</th><th>Members</th><th>Shop</th><th>Funds</th><th>Actions</th></tr></thead><tbody id="gb"></tbody></table></div>';
+  function load(){
+    api('GET','/api/admin/groups?q='+encodeURIComponent($('gq').value.trim())).then(function(r){
+      if(r.error){$('gb').innerHTML='<tr><td colspan="7">'+esc(r.error)+'</td></tr>';return}
+      $('gsum').textContent=r.total+' groups, '+r.verified+' verified.';
+      var l=r.groups||[];
+      $('gb').innerHTML=l.length?l.map(function(g){
+        return '<tr><td><img alt="" src="'+esc(g.emblem||'/img/logo-mark.svg')+'" style="width:40px;height:40px;object-fit:cover;border-radius:6px"></td>'+
+          '<td><b>'+esc(g.name)+'</b> '+(g.verified?VFI:'')+'<br><small style="color:var(--muted)">#'+g.id+' &middot; '+new Date(g.createdAt).toLocaleDateString()+'</small></td>'+
+          '<td>'+esc(g.owner)+' <small style="color:var(--muted)">#'+g.ownerId+'</small></td><td>'+g.members+'</td>'+
+          '<td>'+(g.shopLocked?'<span class="pill rejected">locked</span>':g.shopEnabled?'<span class="pill ok">on</span> '+g.items+' items':'off')+'</td><td>R$ '+g.funds.toLocaleString()+'</td>'+
+          '<td><div class="act"><button class="btn sm '+(g.verified?'alt':'')+'" data-a="verify" data-id="'+g.id+'" data-v="'+(g.verified?0:1)+'">'+(g.verified?'Remove checkmark':'Verify')+'</button>'+
+          '<button class="btn sm alt" data-a="shop" data-id="'+g.id+'">'+(g.shopLocked?'Unlock shop':'Lock shop')+'</button>'+
+          '<button class="btn sm alt" data-a="kick" data-id="'+g.id+'">Remove member</button>'+
+          '<button class="btn sm alt" data-a="rename" data-id="'+g.id+'" data-n="'+esc(g.name)+'">Rename</button>'+
+          '<button class="btn sm alt" data-a="transfer" data-id="'+g.id+'">Transfer owner</button>'+
+          (ME.rank>=4?'<button class="btn sm alt" data-a="funds" data-id="'+g.id+'" data-f="'+g.funds+'">Set funds</button>':'')+
+          '<a class="btn sm alt" href="/group/'+g.id+'" target="_blank" rel="noopener">View</a>'+
+          '<button class="btn sm red" data-a="delete" data-id="'+g.id+'" data-n="'+esc(g.name)+'">Delete</button></div></td></tr>'}).join(''):'<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">No groups found.</td></tr>';
+      $('gb').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        var id=b.dataset.id,a=b.dataset.a;
+        if(a==='verify')api('POST','/api/admin/groups/'+id+'/verify',{verified:b.dataset.v==='1'}).then(function(x){if(x.error)alert(x.error);load()});
+        else if(a==='shop')api('POST','/api/admin/groups/'+id+'/shop',{}).then(function(x){if(x.error)alert(x.error);load()});
+        else if(a==='kick')ask('Remove a member','',[{id:'u',label:'User ID of the member'}],'Remove',true).then(function(v){if(v&&v.u)api('POST','/api/admin/groups/'+id+'/kick',{userId:+String(v.u).replace(/^#/,'')}).then(function(x){if(x.error)alert(x.error);load()})});
+        else if(a==='rename')ask('Rename group','',[{id:'n',label:'New name',value:b.dataset.n}],'Rename').then(function(v){if(v)api('POST','/api/admin/groups/'+id+'/rename',{name:v.n}).then(function(x){if(x.error)alert(x.error);load()})});
+        else if(a==='transfer')ask('Transfer ownership','The new owner is added as a member if needed. Funds stay with the group.',[{id:'u',label:'New owner (username or user ID)'}],'Transfer',true).then(function(v){if(v&&v.u)api('POST','/api/admin/groups/'+id+'/transfer',{user:v.u}).then(function(x){if(x.error)alert(x.error);load()})});
+        else if(a==='funds')ask('Set group funds','Owner-only correction. Logged.',[{id:'f',label:'Funds (R$)',type:'number',value:b.dataset.f,min:0}],'Save',true).then(function(v){if(v)api('POST','/api/admin/groups/'+id+'/funds',{funds:v.f}).then(function(x){if(x.error)alert(x.error);load()})});
+        else if(a==='delete')ask('Delete group "'+b.dataset.n+'"?','Leftover funds are paid to the owner and its shop items go off sale.',[],'Delete',true).then(function(v){if(v)api('POST','/api/admin/groups/'+id+'/delete',{}).then(function(x){if(x.error)alert(x.error);load()})});
+      }});
+    });
+  }
+  $('gs').onclick=load;$('gq').onkeydown=function(e){if(e.key==='Enter')load()};load();
+}
+
+/* ---------------- economy report ---------------- */
+function econTab(){
+  $('main').innerHTML='<h2>Economy Report</h2><div id="ec"><div class="note">Loading...</div></div>';
+  api('GET','/api/admin/economy').then(function(r){
+    if(r.error){$('ec').innerHTML='<div class="note">'+esc(r.error)+'</div>';return}
+    function n(x){return Number(x||0).toLocaleString('en-US')}
+    function card(l,v){return '<div class="panel" style="padding:14px 18px"><div style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase">'+l+'</div><div style="font-size:26px;font-weight:800">'+v+'</div></div>'}
+    $('ec').innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px">'+
+      card('Robux in circulation','R$ '+n(r.robux))+card('Tix in circulation',n(r.tix))+card('Average balance','R$ '+n(r.avg))+card('Held by groups','R$ '+n(r.groupFunds))+
+      card('Players',n(r.users))+card('Groups',n(r.groups))+card('Items / on sale',n(r.items)+' / '+n(r.onSale))+card('Group shop items',n(r.groupItems))+card('Total sales',n(r.totalSales))+card('Limited copies',n(r.copies))+'</div>'+
+      '<h3>Richest players</h3><div class="tw"><table><thead><tr><th>#</th><th>Player</th><th>Robux</th></tr></thead><tbody>'+r.richest.map(function(u,k){return '<tr><td>'+(k+1)+'</td><td><b>'+esc(u.username)+'</b> <small style="color:var(--muted)">#'+u.id+'</small></td><td>R$ '+n(u.balance)+'</td></tr>'}).join('')+'</tbody></table></div>'+
+      '<h3>Best sellers</h3><div class="tw"><table><thead><tr><th>Item</th><th>Type</th><th>By</th><th>Price</th><th>Sold</th><th>Revenue</th></tr></thead><tbody>'+(r.top.length?r.top.map(function(i){return '<tr><td><b>'+esc(i.name)+'</b> <small style="color:var(--muted)">#'+i.id+'</small></td><td>'+esc(i.type)+'</td><td>'+esc(i.by)+'</td><td>R$ '+n(i.price)+'</td><td>'+n(i.sales)+'</td><td>R$ '+n(i.revenue)+'</td></tr>'}).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">No sales yet.</td></tr>')+'</tbody></table></div>';
+  });
+}
+
+/* ---------------- promo codes ---------------- */
+function promo(){
+  $('main').innerHTML='<h2>Promo Codes</h2><div class="panel"><h3 style="margin-top:0">Create a code</h3><div class="form">'+
+    '<div><label>Code (leave empty to generate one)</label><input id="pm-c" maxlength="30" placeholder="e.g. WELCOME2026"></div>'+
+    '<div><label>Reward</label><select id="pm-t"><option value="temps">Robux (R$)</option><option value="tix">Tix</option><option value="item">An item (shirt, accessory...)</option></select></div>'+
+    '<div><label id="pm-vl">Amount</label><input id="pm-v" type="number" min="1" value="100"></div>'+
+    '<div><label>Max uses (0 = unlimited)</label><input id="pm-u" type="number" min="0" value="0"></div>'+
+    '<div><label>Works for (0 = never expires)</label><div style="display:flex;gap:6px"><input id="pm-d" type="number" min="0" value="0"><select id="pm-n"><option value="seconds">seconds</option><option value="minutes">minutes</option><option value="hours" selected>hours</option><option value="days">days</option></select></div></div>'+
+    '<div><button class="btn" id="pm-go">Create code</button></div><div class="full"><div class="msg" id="pm-m"></div></div></div>'+
+    '<div class="note">The time limit counts from the moment you create the code. Each person can redeem a code once.</div></div>'+
+    '<h3>All codes</h3><div class="tw"><table><thead><tr><th>Code</th><th>Reward</th><th>Used</th><th>Expires</th><th>Status</th><th>Actions</th></tr></thead><tbody id="pb"></tbody></table></div>';
+  $('pm-t').onchange=function(){$('pm-vl').textContent=this.value==='item'?'Item ID (see Items tab / item page URL)':'Amount'};
+  $('pm-go').onclick=function(){
+    var m=$('pm-m');m.className='msg err';m.textContent='';
+    api('POST','/api/admin/promos',{code:$('pm-c').value,rewardType:$('pm-t').value,rewardValue:$('pm-v').value,maxUses:$('pm-u').value,durationValue:$('pm-d').value,durationUnit:$('pm-n').value}).then(function(r){
+      if(r.error){m.textContent=r.error;return}
+      m.className='msg ok';m.textContent='Created code: '+r.code;$('pm-c').value='';load();
+    });
+  };
+  function load(){
+    api('GET','/api/admin/promos').then(function(r){
+      var l=r.promos||[];
+      $('pb').innerHTML=l.length?l.map(function(p){
+        var rw=p.rewardType==='item'?'Item #'+p.rewardValue+' ('+esc(p.rewardName)+')':p.rewardValue+(p.rewardType==='tix'?' Tix':' R$');
+        return '<tr><td class="m"><b>'+esc(p.code)+'</b></td><td>'+rw+'</td><td>'+p.uses+(p.maxUses?' / '+p.maxUses:' / &infin;')+'</td><td>'+(p.expiresAt?fmt(p.expiresAt):'never')+'</td><td><span class="pill '+(p.status==='active'?'ok':'bad')+'">'+esc(p.status)+'</span></td>'+
+          '<td><div class="act"><button class="btn sm alt" data-a="toggle" data-id="'+p.id+'">'+(p.status==='disabled'?'Enable':'Disable')+'</button><button class="btn sm red" data-a="delete" data-id="'+p.id+'">Delete</button></div></td></tr>';
+      }).join(''):'<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px">No promo codes yet.</td></tr>';
+      $('pb').querySelectorAll('button').forEach(function(b){b.onclick=function(){
+        if(b.dataset.a==='delete')ask('Delete this code?','',[],'Delete',true).then(function(v){if(v)api('POST','/api/admin/promos/'+b.dataset.id+'/delete',{}).then(load)});
+        else api('POST','/api/admin/promos/'+b.dataset.id+'/toggle',{}).then(load);
+      }});
+    });
+  }
+  load();
+}
+
+/* ---------------- give temps / tix / items ---------------- */
+function give(){
+  $('main').innerHTML='<h2>Give Robux / Tix / Items</h2><div class="panel"><div class="form">'+
+    '<div><label>User (username, user ID or Discord ID)</label><input id="gv-u" placeholder="username, #ID or Discord ID"></div>'+
+    '<div><label>Robux (R$) - negative removes</label><input id="gv-t" type="number" value="0"></div>'+
+    '<div><label>Tix - negative removes</label><input id="gv-x" type="number" value="0"></div>'+
+    '<div><label>Item ID (optional)</label><input id="gv-i" type="number" min="0" placeholder="e.g. 3"></div>'+
+    '<div><button class="btn" id="gv-go">Send</button></div><div class="full"><div class="msg" id="gv-m"></div></div></div></div>';
+  if(ME.giveLimit)$('gv-m').insertAdjacentHTML('beforebegin','<div class="note">Your limit: '+ME.giveLimit.perGive.toLocaleString()+' per give, '+ME.giveLimit.perDay.toLocaleString()+' R$ and Tix per day.</div>');
+  function send(){
+    var m=$('gv-m'),btn=$('gv-go');m.className='msg err';m.textContent='';
+    var who=$('gv-u').value.trim();if(!who){m.textContent='Enter a username or user ID';return}
+    var t=$('gv-t').value.trim(),x=$('gv-x').value.trim(),i=$('gv-i').value.trim();
+    if((t===''||+t===0)&&(x===''||+x===0)&&!i){m.textContent='Enter an amount of Robux, Tix or an item ID';return}
+    if(btn.disabled)return;btn.disabled=true;btn.textContent='Sending...';
+    api('POST','/api/admin/give',{user:who,temps:t,tix:x,itemId:i}).then(function(r){
+      btn.disabled=false;btn.textContent='Send';
+      if(r.error){m.textContent=r.error;return}
+      m.className='msg ok';m.textContent='Done. '+r.user.username+' (#'+r.user.id+') now has '+r.user.balance+' R$, '+r.user.tickets+' Tix and '+r.user.items+' items.';
+      $('gv-t').value='0';$('gv-x').value='0';$('gv-i').value='';
+    });
+  }
+  $('gv-go').onclick=send;['gv-u','gv-t','gv-x','gv-i'].forEach(function(id){$(id).onkeydown=function(e){if(e.key==='Enter')send()}});
+  if(can('giveall')){
+    $('main').insertAdjacentHTML('beforeend','<h3>Give to everyone</h3><div class="panel"><div class="form">'+
+      '<div><label>Robux each</label><input id="ga-t" type="number" min="0" value="0"></div><div><label>Tix each</label><input id="ga-x" type="number" min="0" value="0"></div>'+
+      '<div><label>Item ID (not limited)</label><input id="ga-i" type="number" min="0"></div><div><button class="btn red" id="ga-go">Give to everyone</button></div><div class="full"><div class="msg" id="ga-m"></div></div></div>'+
+      '<div class="note">Goes to every account that is not banned. Use for events and compensation. This cannot be undone in one click.</div></div>');
+    $('ga-go').onclick=function(){
+      var m=$('ga-m'),b=this;m.className='msg err';m.textContent='';
+      var o={temps:$('ga-t').value,tix:$('ga-x').value,itemId:$('ga-i').value};
+      ask('Give to EVERYONE?','Robux each: '+(o.temps||0)+', Tix each: '+(o.tix||0)+(o.itemId?', item #'+o.itemId:'')+'. Every active account gets it.',[],'Give to everyone',true).then(function(v){
+        if(!v)return;b.disabled=true;
+        api('POST','/api/admin/give-all',o).then(function(r){b.disabled=false;if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent='Done: '+r.people+' accounts received it.';$('ga-t').value='0';$('ga-x').value='0';$('ga-i').value=''});
+      });
+    };
+  }
+}
+
+/* ---------------- staff & roles ---------------- */
+function staff(){
+  var opts=ME.assignable.map(function(x){return '<option value="'+x.role+'">'+esc(x.label)+'</option>'}).join('');
+  $('main').innerHTML='<h2>Staff &amp; Roles</h2><div class="panel"><h3 style="margin-top:0">Give someone a role</h3><div class="form"><div><label>User (username or user ID)</label><input id="st-u"></div><div><label>Role</label><select id="st-r">'+opts+'</select></div><div><button class="btn" id="st-go">Set role</button></div><div class="full"><div class="msg" id="st-m"></div></div></div>'+
+    '<div class="note"><b>Owner</b> - everything; set only in config.json. <b>Executive</b> - staff manager: roles, permanent bans, password resets, announcements, checkmarks, games, logs, delete items, plus all Admin powers. No currency or promo codes. <b>Admin</b> - entry-level mod: see users, temporary bans (max 7 days), asset moderation, create/edit items. <b>Item Maker</b> - can only create and edit official items. Pick <b>User</b> to remove someone\'s staff role.</div></div>'+
+    '<h3>Current staff</h3><div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Last seen</th><th>Actions</th></tr></thead><tbody id="sb"></tbody></table></div>';
+  var byId={};
+  function load(){
+    api('GET','/api/admin/users').then(function(r){
+      var l=(r.users||[]).filter(function(u){return rk(u.role)>=1}).sort(function(a,b){return rk(b.role)-rk(a.role)||a.id-b.id});
+      l.forEach(function(u){byId[u.id]=u});
+      $('sb').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b></td><td>'+rolePill(u.role)+'</td><td>'+ago(u.lastSeen||u.lastLogin)+'</td><td><div class="act">'+(ME.rank>rk(u.role)&&ME.assignable.length?'<button class="btn sm alt" data-id="'+u.id+'">Change role</button>':'<span style="color:var(--muted);font-size:12px">-</span>')+'</div></td></tr>'}).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No staff yet.</td></tr>';
+      $('sb').querySelectorAll('button').forEach(function(b){b.onclick=function(){once(b,function(){return userAction(byId[b.dataset.id],'role').then(load)})}});
+    });
+  }
+  $('st-go').onclick=function(){
+    var m=$('st-m'),btn=$('st-go');if(btn.disabled)return;m.className='msg err';m.textContent='';var name=$('st-u').value.trim().replace(/^[#@]/,'');
+    if(!name){m.textContent='Enter a username or user ID';return}
+    btn.disabled=true;
+    api('GET','/api/admin/users?q='+encodeURIComponent(name)).then(function(r){
+      var u=(r.users||[]).filter(function(x){return x.username.toLowerCase()===name.toLowerCase()||String(x.id)===name})[0];
+      if(!u){btn.disabled=false;m.textContent='No user found for "'+name+'"';return}
+      return api('POST','/api/admin/users/'+u.id+'/role',{role:$('st-r').value}).then(function(x){
+        btn.disabled=false;
+        if(x.error){m.textContent=x.error;return}
+        m.className='msg ok';m.textContent=u.username+' is now '+(RL[x.user.role]||x.user.role)+'.';$('st-u').value='';load();
+      });
+    });
+  };
+  load();
+}
+
+/* ---------------- permissions (Owner picks what each staff member can do) ---------------- */
+function permsTab(){
+  $('main').innerHTML='<h2>Permissions</h2><div class="note">Pick exactly which features each staff member gets. <b>Role defaults</b> follows their role (Item Maker, Admin, Executive). <b>Custom</b> gives them only the boxes you tick, whatever their role. Their role still decides who can ban / reset / rename whom: staff can only act on people ranked below them. Owners always have everything. Changes apply on their next page load.</div>'+
+    '<div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Role</th><th>Permissions</th><th>Actions</th></tr></thead><tbody id="pm-b"><tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">Loading...</td></tr></tbody></table></div>';
+  var DATA=null,view=VIEW;
+  function load(){api('GET','/api/admin/permissions').then(function(r){
+    if(view!==VIEW)return;if(r.error){$('pm-b').innerHTML='<tr><td colspan="5">'+esc(r.error)+'</td></tr>';return}
+    DATA=r;var l=r.staff||[];
+    $('pm-b').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b></td><td>'+rolePill(u.role)+'</td><td>'+(u.custom?'<span class="pill ok">Custom</span> ':'<span class="pill">Role defaults</span> ')+u.perms.length+' of '+r.perms.length+'</td><td><div class="act"><button class="btn sm" data-id="'+u.id+'">Edit permissions</button></div></td></tr>'}).join(''):'<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:24px">No staff yet. Give someone a role in Staff &amp; Roles first.</td></tr>';
+    $('pm-b').querySelectorAll('button').forEach(function(b){b.onclick=function(){edit(l.filter(function(x){return x.id==b.dataset.id})[0])}});
+  })}
+  function edit(u){
+    var d=document.createElement('dialog'),groups=[],by={};d.className='pmd';
+    DATA.perms.forEach(function(x){if(!by[x.group]){by[x.group]=[];groups.push(x.group)}by[x.group].push(x)});
+    d.innerHTML='<form method="dialog"><h3>Permissions for '+esc(u.username)+'</h3><p>Role: '+esc(DATA.roles[u.role]||u.role)+'</p>'+
+      '<label class="pk" style="margin:8px 0"><input type="checkbox" id="pm-def"> Use role defaults</label><div id="pm-list" style="max-height:52vh;overflow:auto;border:1px solid var(--border);border-radius:10px;padding:8px 12px">'+
+      groups.map(function(g){return '<div class="gh">'+esc(g)+'</div>'+by[g].map(function(x){return '<label class="pk"><input type="checkbox" class="pm-c" value="'+x.key+'"> '+esc(x.label)+'</label>'}).join('')}).join('')+'</div>'+
+      '<div style="margin-top:8px;display:flex;gap:8px"><button type="button" class="btn sm alt" id="pm-all">Tick all</button><button type="button" class="btn sm alt" id="pm-none">Clear all</button></div>'+
+      '<div class="msg err" id="pm-m"></div><div class="btns"><button class="btn alt" value="cancel" formnovalidate>Cancel</button><button class="btn" value="ok" id="pm-save">Save</button></div></form>';
+    document.body.appendChild(d);d.showModal();
+    var def=d.querySelector('#pm-def'),cs=[].slice.call(d.querySelectorAll('.pm-c'));
+    cs.forEach(function(c){c.checked=u.perms.indexOf(c.value)>=0});def.checked=!u.custom;
+    function sync(){cs.forEach(function(c){c.disabled=def.checked});d.querySelector('#pm-all').disabled=d.querySelector('#pm-none').disabled=def.checked;d.querySelector('#pm-list').style.opacity=def.checked?.5:1}
+    def.onchange=sync;sync();
+    d.querySelector('#pm-all').onclick=function(){cs.forEach(function(c){c.checked=true})};d.querySelector('#pm-none').onclick=function(){cs.forEach(function(c){c.checked=false})};
+    d.querySelector('#pm-save').onclick=function(ev){ev.preventDefault();
+      var body={perms:def.checked?null:cs.filter(function(c){return c.checked}).map(function(c){return c.value})};
+      api('POST','/api/admin/users/'+u.id+'/permissions',body).then(function(r){if(r.error){d.querySelector('#pm-m').textContent=r.error;return}d.close();d.remove();load()});
+    };
+    d.addEventListener('close',function(){if(d.isConnected)d.remove()});
+  }
+  load();
+}
+/* ---------------- checkmarks ---------------- */
+function verified(){
+  $('main').innerHTML='<h2>Checkmarks &amp; Badges</h2>'+
+    '<div class="panel"><div class="bdg"><img src="/img/verified.svg" alt=""><div><b>Checkmark</b><span>Anyone with 100 or more followers gets one automatically. Give one to anybody else here.</span></div></div>'+
+    '<div class="form"><div><label>User (username or user ID)</label><input id="vf-u"></div><div style="display:flex;gap:10px"><button class="btn" id="vf-g">Give checkmark</button><button class="btn alt" id="vf-r">Remove</button></div><div class="full"><div class="msg" id="vf-m"></div></div></div></div>'+
+    '<h3>Manually verified users</h3><div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Followers</th></tr></thead><tbody id="vb"></tbody></table></div>'+
+    '<h3>Star Creator badge</h3>'+
+    '<div class="panel"><div class="bdg"><img src="/img/badge-star-creator.png" alt=""><div><b>Star Creator</b><span>A blue shooting star shown next to the name and in the Nyxo Badges list on the profile. Only given by staff.</span></div></div>'+
+    '<div class="form"><div><label>User (username or user ID)</label><input id="sc-u"></div><div style="display:flex;gap:10px"><button class="btn" id="sc-g">Give Star Creator</button><button class="btn alt" id="sc-r">Remove</button></div><div class="full"><div class="msg" id="sc-m"></div></div></div></div>'+
+    '<h3>Star Creators</h3><div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Followers</th></tr></thead><tbody id="sb2"></tbody></table></div>'+
+    '<h3>Bug Finder badge</h3>'+
+    '<div class="panel"><div class="bdg"><img src="/img/badge-bug-finder.svg" alt=""><div><b>Bug Finder</b><span>Give this to people who report real bugs. Shown next to their name and in the Nyxo Badges list on their profile.</span></div></div>'+
+    '<div class="form"><div><label>User (username or user ID)</label><input id="bf-u"></div><div style="display:flex;gap:10px"><button class="btn" id="bf-g">Give Bug Finder</button><button class="btn alt" id="bf-r">Remove</button></div><div class="full"><div class="msg" id="bf-m"></div></div></div></div>'+
+    '<h3>Bug Finders</h3><div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Followers</th></tr></thead><tbody id="bf-b"></tbody></table></div>'+
+    '<h3>Donator badge</h3>'+
+    '<div class="panel"><div class="bdg"><img src="/img/badge-donator.svg" alt=""><div><b>Donator</b><span>Give this to people who support Nyxo. A gold hexagon coin shown next to their name and in the Nyxo Badges list on their profile.</span></div></div>'+
+    '<div class="form"><div><label>User (username or user ID)</label><input id="dn-u"></div><div style="display:flex;gap:10px"><button class="btn" id="dn-g">Give Donator</button><button class="btn alt" id="dn-r">Remove</button></div><div class="full"><div class="msg" id="dn-m"></div></div></div></div>'+
+    '<h3>Donators</h3><div class="tw"><table><thead><tr><th>ID</th><th>Username</th><th>Followers</th></tr></thead><tbody id="dn-b"></tbody></table></div>';
+  function load(){
+    api('GET','/api/admin/verified').then(function(r){var l=r.users||[];$('vb').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b> <span class="pill ok">&#10003; verified</span></td><td>'+u.followers+'</td></tr>'}).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:24px">No manual checkmarks yet.</td></tr>'});
+    api('GET','/api/admin/star-creators').then(function(r){var l=r.users||[];$('sb2').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b> <span class="pill adm">&#9733; star creator</span></td><td>'+u.followers+'</td></tr>'}).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:24px">Nobody has the Star Creator badge yet.</td></tr>'});
+  }
+  function loadBf(){api('GET','/api/admin/bug-finders').then(function(r){var l=r.users||[];$('bf-b').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b> <span class="pill ok">bug finder</span></td><td>'+u.followers+'</td></tr>'}).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:24px">Nobody has the Bug Finder badge yet.</td></tr>'})}
+  function loadDn(){api('GET','/api/admin/donators').then(function(r){var l=r.users||[];$('dn-b').innerHTML=l.length?l.map(function(u){return '<tr><td>'+u.id+'</td><td><b>'+esc(u.username)+'</b> <span class="pill ok">donator</span></td><td>'+u.followers+'</td></tr>'}).join(''):'<tr><td colspan="3" style="text-align:center;color:var(--muted);padding:24px">Nobody has the Donator badge yet.</td></tr>'})}
+  function donate(v){var m=$('dn-m');m.className='msg err';m.textContent='';api('POST','/api/admin/donator',{user:$('dn-u').value,donator:v}).then(function(r){if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent=r.user.username+(v?' is now a Donator.':' no longer has the Donator badge.');loadDn()})}
+  function bug(v){var m=$('bf-m');m.className='msg err';m.textContent='';api('POST','/api/admin/bug-finder',{user:$('bf-u').value,bugFinder:v}).then(function(r){if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent=r.user.username+(v?' is now a Bug Finder.':' no longer has the Bug Finder badge.');loadBf()})}
+  function send(v){var m=$('vf-m');m.className='msg err';m.textContent='';api('POST','/api/admin/verify',{user:$('vf-u').value,verified:v}).then(function(r){if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent=r.user.username+(v?' now has a checkmark.':' no longer has a manual checkmark.')+(!v&&r.user.verified?' (They still have one from 100+ followers.)':'');load()})}
+  function star(v){var m=$('sc-m');m.className='msg err';m.textContent='';api('POST','/api/admin/star-creator',{user:$('sc-u').value,starCreator:v}).then(function(r){if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent=r.user.username+(v?' is now a Star Creator.':' no longer has the Star Creator badge.');load()})}
+  $('vf-g').onclick=function(){send(true)};$('vf-r').onclick=function(){send(false)};
+  $('sc-g').onclick=function(){star(true)};$('sc-r').onclick=function(){star(false)};$('bf-g').onclick=function(){bug(true)};$('bf-r').onclick=function(){bug(false)};$('dn-g').onclick=function(){donate(true)};$('dn-r').onclick=function(){donate(false)};load();loadBf();loadDn();
+}
+
+/* ---------------- games shown on the Games page ---------------- */
+function games(){
+  $('main').innerHTML='<h2>Games</h2><div class="panel"><h3 style="margin-top:0">Add a game to the Games page</h3><div class="form"><div><label>Name</label><input id="gm-n" maxlength="50"></div><div><label>Creator name</label><input id="gm-c" value="Nyxo" maxlength="30"></div><div><label>Players shown</label><input id="gm-p" type="number" min="0" value="0"></div><div><label>Thumbnail</label><input id="gm-f" type="file" accept="image/png,image/jpeg,image/webp" style="height:auto;padding:6px"></div><div><button class="btn" id="gm-go">Add game</button></div><div class="full"><div class="msg" id="gm-m"></div></div></div></div>'+
+    '<h3>Current games</h3><div class="grid" id="gm-l"></div>';
+  function load(){api('GET','/api/admin/places').then(function(r){var l=r.places||[];$('gm-l').innerHTML=l.length?l.map(function(p){return '<div class="mod"><img alt="" src="'+esc(p.imageUrl)+'"><b>'+esc(p.name)+'</b><small>By '+esc(p.creator)+' &middot; '+p.playing+' playing'+(p.uploaded?' &middot; uploaded'+(p.hasMap?' (map)':'')+' &middot; '+(p.status==='live'?'LIVE':'PENDING'):'')+'</small><div class="row">'+(p.status==='pending'?'<button class="btn sm" data-ok="'+p.id+'">Approve</button> ':'')+'<button class="btn sm red" data-id="'+p.id+'">Delete</button></div></div>'}).join(''):'<div class="note">No games yet.</div>';
+    $('gm-l').querySelectorAll('[data-ok]').forEach(function(b){b.onclick=function(){api('POST','/api/admin/places/'+b.dataset.ok+'/approve',{}).then(load)}});
+    $('gm-l').querySelectorAll('[data-id]').forEach(function(b){b.onclick=function(){ask('Delete this game?','',[],'Delete',true).then(function(v){if(v)api('POST','/api/admin/places/'+b.dataset.id+'/delete',{}).then(load)})}})})}
+  $('gm-go').onclick=function(){var m=$('gm-m'),f=$('gm-f').files[0];m.className='msg err';m.textContent='';if(!f){m.textContent='Choose a thumbnail';return}
+    readFile(f).then(function(d){return api('POST','/api/admin/places',{name:$('gm-n').value,creator:$('gm-c').value,playing:$('gm-p').value,image:d})}).then(function(r){if(r.error){m.textContent=r.error;return}m.className='msg ok';m.textContent='Added.';$('gm-n').value='';$('gm-f').value='';load()})};
+  load();
+}
+
+api('GET','/api/admin/me').then(function(me){if(me.error){document.body.innerHTML='<p style="padding:40px;font:16px sans-serif;color:#eef3f5">'+esc(me.error)+' <a href="/" style="color:#19f0dc">Back to site</a></p>';return new Promise(function(){})}ME=me;applyRole();return refreshStats()}).then(go);
+</script>
+</body>
+</html>

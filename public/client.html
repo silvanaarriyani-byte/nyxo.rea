@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nyxo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#000;font-family:'Source Sans Pro',Arial,sans-serif;color:#fff;user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;background:linear-gradient(#5b9bd5 0%,#9cc7ea 45%,#d6e8f5 60%,#bcd3e6 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none;touch-action:none}
+.hud{position:fixed;z-index:5}
+/* 2018 top bar */
+#bar{left:8px;top:8px;display:flex;gap:6px}
+.tb{width:38px;height:38px;border-radius:4px;background:rgba(30,30,30,.55);border:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:20px;line-height:1}
+.tb:hover{background:rgba(70,70,70,.7)}
+#chatwrap{left:8px;top:54px;width:min(380px,60vw)}
+#log{max-height:170px;overflow:hidden;background:rgba(0,0,0,.35);border-radius:4px 4px 0 0;padding:4px 8px;font-size:15px;font-weight:600;text-shadow:0 1px 2px #000;display:flex;flex-direction:column;justify-content:flex-end;min-height:30px}
+#log div{padding:1px 0;word-break:break-word}#log .sys{color:#ffdc6b}
+#chatin{width:100%;border:0;background:rgba(0,0,0,.55);color:#fff;font:600 15px 'Source Sans Pro',Arial;padding:6px 8px;border-radius:0 0 4px 4px;outline:none}
+#chatin::placeholder{color:#cfcfcf;font-weight:400}
+/* leaderboard */
+#lb{right:8px;top:8px;width:200px;background:rgba(0,0,0,.4);border-radius:4px;font-size:15px;font-weight:600;text-shadow:0 1px 2px #000}
+#lb h4{margin:0;padding:5px 10px;font-size:14px;background:rgba(0,0,0,.35);border-radius:4px 4px 0 0;font-weight:700}
+#lb div.r{padding:4px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#lb div.me{background:rgba(255,255,255,.18)}
+#health{right:8px;bottom:12px;width:170px;height:18px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.45);border-radius:3px;overflow:hidden}
+#health i{display:block;height:100%;width:100%;background:#4cd137}
+#tags{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);text-align:center;font-size:14px;font-weight:700;text-shadow:0 0 3px #000,0 1px 2px #000;white-space:nowrap}
+.vbadge{width:15px;height:15px;vertical-align:-2px;margin-left:4px}
+.bub{display:block;margin:0 auto 4px;max-width:220px;white-space:normal;background:rgba(255,255,255,.93);color:#111;text-shadow:none;border-radius:8px;padding:4px 9px;font-weight:600}
+/* escape menu */
+#menu{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center}
+#menu.on{display:flex}
+#panel{width:min(360px,92vw);background:rgba(21,23,27,.96);border-radius:6px;padding:14px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#scripts{max-height:180px;overflow:auto;margin:8px 0;font:12px Arial;color:#ddd;text-align:left}#scripts .sh{font-weight:700;margin:4px 0}#scripts summary{cursor:pointer}#scripts pre{white-space:pre-wrap;word-break:break-all;background:#111;padding:6px;border-radius:3px;max-height:120px;overflow:auto;margin:3px 0}
+#panel h3{margin:0 0 10px;text-align:center;font-weight:700}
+.mb{display:block;width:100%;margin:6px 0;padding:11px;border:0;border-radius:4px;background:#393b3d;color:#fff;font:600 16px 'Source Sans Pro',Arial;cursor:pointer}
+.mb:hover{background:#5a5d60}.mb.red{background:#ff3fa6}.mb.red:hover{background:#ff69bb}
+.help{font-size:12.5px;color:#b8bcc2;margin-top:8px;line-height:1.5}
+/* loading / error screens */
+#load{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 30%,#1e2127,#0b0c0e 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .35s}
+#load.off{opacity:0;pointer-events:none}
+#logo{font-size:44px;font-weight:700;letter-spacing:1px;color:#19f0dc;text-shadow:0 0 22px rgba(25,240,220,.55)}
+#ltxt{font-size:16px;color:#c9ccd0}
+.spin{width:34px;height:34px;border:4px solid #282b32;border-top-color:#19f0dc;border-radius:50%;animation:sp 0.9s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+#load a{color:#19f0dc;cursor:pointer}
+#fps{left:auto;right:8px;top:auto;bottom:38px;font:700 13px 'Source Sans Pro',Arial;color:#fff;text-shadow:0 1px 2px #000;background:rgba(0,0,0,.35);padding:2px 7px;border-radius:3px;display:none}
+.set{margin:10px 0 4px;padding:10px;background:rgba(255,255,255,.06);border-radius:4px;font-size:14px;font-weight:600}
+.set label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0}
+.set select,.set input[type=range]{width:150px;accent-color:#19f0dc}
+.set select{background:#393b3d;color:#fff;border:0;border-radius:3px;padding:4px 6px;font:600 14px 'Source Sans Pro',Arial}
+.set .mb{margin:8px 0 0;padding:8px;font-size:14px}
+
+/* ---- classic (2016-2018 era) Roblox look ---- */
+#bar .tb{background:linear-gradient(#4a4a4a,#2b2b2b);border:1px solid #1a1a1a;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);border-radius:3px}
+#bar .tb:hover{background:linear-gradient(#5d5d5d,#383838)}
+#log{background:rgba(25,25,25,.55);border:1px solid rgba(0,0,0,.5);font-family:Arial,sans-serif;font-weight:700;font-size:14px}
+#chatin{background:rgba(25,25,25,.75);border:1px solid rgba(0,0,0,.5);font-family:Arial,sans-serif}
+#lb{background:rgba(25,25,25,.55);border:1px solid rgba(0,0,0,.45);border-radius:3px;font-family:Arial,sans-serif}
+#lb h4{background:rgba(0,0,0,.5);border-radius:3px 3px 0 0;font-family:Arial,sans-serif}
+#lb.off{display:none}
+#health{left:50%;right:auto;bottom:14px;transform:translateX(-50%);width:200px;height:16px;border:2px solid #111;border-radius:2px;background:#222;box-shadow:0 0 0 1px rgba(255,255,255,.35)}
+#health::before{content:'Health';position:absolute;left:-52px;top:-2px;font:700 13px Arial;color:#fff;text-shadow:0 1px 2px #000}
+#panel{background:linear-gradient(#3a3a3a,#242424);border:2px solid #111;border-radius:3px}
+#panel h3{font-family:Arial,sans-serif;letter-spacing:.5px;border-bottom:1px solid #111;padding-bottom:8px}
+.mb{background:linear-gradient(#5a5a5a,#3a3a3a);border:1px solid #111;box-shadow:inset 0 1px 0 rgba(255,255,255,.2);font-family:Arial,sans-serif}
+.mb:hover{background:linear-gradient(#737373,#4a4a4a)}.mb.red{background:linear-gradient(#c9433e,#8f2622)}
+.tag .nm{font-family:Arial,sans-serif}
+/* ---- touch controls ---- */
+#joy,#jump{display:none;position:fixed;z-index:6;touch-action:none}
+body.touch #joy,body.touch #jump{display:block}
+#joy{left:22px;bottom:26px;width:130px;height:130px;border-radius:50%;background:rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.45)}
+#knob{position:absolute;left:35px;top:35px;width:60px;height:60px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid rgba(255,255,255,.85)}
+#jump{right:26px;bottom:34px;width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.32);border:2px solid rgba(255,255,255,.75);color:#fff;font:700 15px Arial;text-align:center;line-height:80px;user-select:none}
+#jump:active,#jump.on{background:rgba(255,255,255,.6)}
+body.touch #health{bottom:auto;top:12px;width:130px}
+body.touch #lb{width:140px;font-size:13px}
+body.touch #chatwrap{width:min(300px,52vw)}
+body.touch #log{max-height:90px;font-size:13px}
+body.touch .help{display:none}
+</style></head><body>
+<div id="sky"></div><canvas id="gl" tabindex="0"></canvas><div id="tags"></div>
+<div class="hud" id="bar"><button class="tb" id="bmenu" title="Menu (Esc)">&#9776;</button><button class="tb" id="bchat" title="Chat ( / )">&#128172;</button></div>
+<div class="hud" id="chatwrap"><div id="log"></div><input id="chatin" maxlength="120" placeholder="To chat click here or press / key" autocomplete="off"></div>
+<div class="hud" id="lb"><h4>Players</h4><div id="lbl"></div></div>
+<div id="joy"><div id="knob"></div></div><div id="jump">Jump</div>
+<div class="hud" id="health"><i id="hp"></i></div><div class="hud" id="fps">60 FPS</div>
+<div id="menu"><div id="panel"><h3>Nyxo</h3>
+ <button class="mb" id="mres">Resume Game</button><button class="mb" id="mreset">Reset Character</button><button class="mb" id="munstick">Stuck? Unstick me</button>
+ <div class="set">
+  <label>Graphics <select id="sq"><option value="low">Low (fastest)</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+  <label>Camera speed <input type="range" id="ss" min="0.4" max="2.5" step="0.1"></label>
+  <label>Show FPS <input type="checkbox" id="sf"></label>
+  <label title="If a 3D model's picture looks upside down or scrambled, switch this">Flip model textures (V) <input type="checkbox" id="svf"></label>
+  <button class="mb" id="mfull">Fullscreen (F11)</button>
+ </div>
+ <div id="scripts" style="display:none"></div>
+ <button class="mb red" id="mleave">Leave Game</button>
+ <div class="help"><b>Move</b> W A S D / arrows &nbsp; <b>Jump</b> Space<br><b>Look</b> hold right mouse button and drag &nbsp; <b>Zoom</b> mouse wheel<br><b>Chat</b> press / &nbsp; <b>Menu</b> Esc</div></div></div>
+<div id="load"><div id="logo">NYXO</div><div class="spin" id="spin"></div><div id="ltxt">Connecting...</div></div>
+<script src="/avatar.js"></script><script src="/lua.js"></script><script src="/robloxapi.js"></script>
+<script src="/client3d.js"></script>
+</body></html>
